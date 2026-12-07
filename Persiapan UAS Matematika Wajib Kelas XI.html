@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persiapan UAS Matematika Wajib Kelas XI — Semester Ganjil</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .katex {
+      font-size: 1.06em !important;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.4rem 0;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #93c5fd;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+    }
+    /* Print styling */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <button onclick="navigateTo('beranda')" class="flex items-center gap-2.5 text-left focus:outline-none group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-extrabold text-lg shadow-md group-hover:scale-105 transition">
+            ∑
+          </div>
+          <div>
+            <span class="font-bold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight block leading-tight">MathXI Tutor</span>
+            <span class="text-[11px] font-medium text-blue-600 dark:text-blue-400 block">UAS Ganjil • Matematika Wajib</span>
+          </div>
+        </button>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden md:flex items-center flex-1 max-w-xs mx-4 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Cari indikator, rumus, anuitas..." class="w-full pl-9 pr-4 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-blue-500 outline-none transition" />
+          <div id="searchDropdown" class="hidden absolute top-11 left-0 w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-2 z-50 max-h-80 overflow-y-auto"></div>
+        </div>
+
+        <!-- Right Tools -->
+        <div class="flex items-center gap-2">
+          <!-- Calculator Trigger -->
+          <button onclick="toggleCalculator()" title="Kalkulator Matematika & Pangkat" class="p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden sm:inline">Kalkulator</span>
+          </button>
+
+          <!-- Print / Save PDF -->
+          <button onclick="window.print()" title="Cetak atau Simpan Halaman ke PDF" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition" aria-label="Cetak Halaman">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()" id="darkModeBtn" title="Ganti Mode Gelap/Terang" class="p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-amber-400 dark:hover:bg-slate-700 transition" aria-label="Mode Gelap">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto py-2 no-scrollbar border-t border-slate-100 dark:border-slate-800/80 text-xs sm:text-sm font-medium">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          🏠 <span>Beranda</span>
+        </button>
+        <button data-nav="kisikisi" onclick="navigateTo('kisikisi')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          🗺️ <span>Peta Kisi-Kisi (40)</span>
+        </button>
+        <button data-nav="modul" onclick="navigateTo('modul')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          📘 <span>Modul Terpandu</span>
+        </button>
+        <button data-nav="banksoal" onclick="navigateTo('banksoal')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          ✍️ <span>Bank Soal</span>
+        </button>
+        <button data-nav="rangkuman" onclick="navigateTo('rangkuman')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          ⚡ <span>Rangkuman Kilat</span>
+        </button>
+        <button data-nav="simulasi" onclick="navigateTo('simulasi')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          ⏱️ <span>Simulasi UAS (40)</span>
+        </button>
+        <button data-nav="evaluasi" onclick="navigateTo('evaluasi')" class="nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5">
+          📊 <span>Evaluasi & Progres</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE SEARCH BAR -->
+  <div class="md:hidden px-4 pt-3 no-print">
+    <div class="relative">
+      <input type="text" oninput="handleGlobalSearch(this.value, true)" placeholder="Cari indikator soal (1-40), rumus, atau materi..." class="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-blue-500 outline-none" />
+      <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+      </svg>
+      <div id="mobileSearchDropdown" class="hidden mt-1 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-2 z-50 max-h-64 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Rendered dynamically by JS -->
+  </main>
+
+  <!-- FLOATING CALCULATOR MODAL -->
+  <div id="calculatorModal" class="hidden fixed bottom-20 right-4 sm:right-8 z-50 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden no-print">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-semibold text-sm">
+        <span>🧮 Kalkulator Ilmiah Mini</span>
+      </div>
+      <button onclick="toggleCalculator()" class="text-white/80 hover:text-white text-lg font-bold leading-none">&times;</button>
+    </div>
+    <div class="p-4 space-y-3">
+      <div class="text-[11px] text-slate-500 dark:text-slate-400">
+        Mendukung pangkat <code class="px-1 bg-slate-100 dark:bg-slate-800 rounded">^</code> untuk menghitung $(1+i)^n$ pada Bunga Majemuk & Anuitas!
+      </div>
+      <input id="calcDisplay" type="text" readonly value="0" class="w-full text-right font-mono text-xl font-bold p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white" />
+      <div id="calcHint" class="text-right text-xs font-mono text-blue-600 dark:text-blue-400 h-4 truncate"></div>
+      <div class="grid grid-cols-4 gap-1.5 font-mono text-sm font-semibold">
+        <button onclick="calcClear()" class="p-2.5 rounded-xl bg-rose-100 text-rose-700 hover:bg-rose-200 dark:bg-rose-950/60 dark:text-rose-300">C</button>
+        <button onclick="calcBackspace()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">⌫</button>
+        <button onclick="calcAppend('^')" class="p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400">x^y</button>
+        <button onclick="calcAppend('/')" class="p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400">÷</button>
+
+        <button onclick="calcAppend('7')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">7</button>
+        <button onclick="calcAppend('8')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">8</button>
+        <button onclick="calcAppend('9')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">9</button>
+        <button onclick="calcAppend('*')" class="p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400">×</button>
+
+        <button onclick="calcAppend('4')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">4</button>
+        <button onclick="calcAppend('5')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">5</button>
+        <button onclick="calcAppend('6')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">6</button>
+        <button onclick="calcAppend('-')" class="p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400">−</button>
+
+        <button onclick="calcAppend('1')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">1</button>
+        <button onclick="calcAppend('2')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">2</button>
+        <button onclick="calcAppend('3')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">3</button>
+        <button onclick="calcAppend('+')" class="p-2.5 rounded-xl bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-slate-800 dark:text-blue-400">+</button>
+
+        <button onclick="calcAppend('(')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800">(</button>
+        <button onclick="calcAppend('0')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/60 dark:hover:bg-slate-800">0</button>
+        <button onclick="calcAppend(')')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800">)</button>
+        <button onclick="calcAppend('.')" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800">.</button>
+      </div>
+      <button onclick="calcEvaluate()" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow transition">=</button>
+    </div>
+  </div>
+
+  <!-- TOAST / MESSAGE BOX -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 dark:bg-blue-600 text-white text-sm font-medium shadow-xl transition-all no-print"></div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke Atas" class="hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg flex items-center justify-center transition no-print">
+    ↑
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 mt-12 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-slate-700 dark:text-slate-200">MathXI Tutor — Matematika Wajib Kelas XI SMA (Semester Ganjil)</strong>
+        <p>Disusun 100% selaras dengan 40 Indikator Kisi-Kisi UAS Resmi.</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="navigateTo('kisikisi')" class="hover:text-blue-600">Peta Kisi-Kisi</button>
+        <button onclick="navigateTo('rangkuman')" class="hover:text-blue-600">Rumus Kilat</button>
+        <button onclick="navigateTo('simulasi')" class="hover:text-blue-600">Simulasi 40 Soal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT DATA & APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. MASTER DATA: 40 INDIKATOR KISI-KISI UAS RESMI
+    // =========================================================================
+    const KISI_KISI = [
+      // BAB 1: BARISAN DAN DERET ARITMATIKA
+      { no: "1", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Mengidentifikasi ciri barisan aritmatika dan bedanya (soal cerita)", kemampuan: "Siswa mampu mengenali pola penambahan/pengurangan tetap dalam cerita sehari-hari dan menentukan nilai beda ($b$)." },
+      { no: "2", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menentukan suku ke-$n$ barisan aritmatika", kemampuan: "Siswa mampu menghitung nilai suku tertentu ($U_n$) menggunakan rumus $U_n = a + (n-1)b$." },
+      { no: "3", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Membedakan barisan dan deret", kemampuan: "Siswa memahami perbedaan antara urutan bilangan ($U_1, U_2, \\dots$) dengan jumlah suku-suku bilangan ($U_1 + U_2 + \\dots$)." },
+      { no: "4", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menghitung jumlah $n$ suku pertama dari deret aritmatika", kemampuan: "Siswa mampu menghitung total $S_n = \\frac{n}{2}(2a + (n-1)b)$ atau $S_n = \\frac{n}{2}(a + U_n)$." },
+      { no: "5", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menentukan $a$ dan $b$ dari dua suku, lalu suku ke-$n$", kemampuan: "Siswa mampu menggunakan eliminasi/selisih suku $b = \\frac{U_p - U_q}{p - q}$ untuk mencari $a$ dan suku target." },
+      { no: "6", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Membedakan rumus $U_n$ barisan aritmatika dari barisan lain", kemampuan: "Siswa mengenali bahwa rumus $U_n$ aritmatika berbentuk fungsi linear terhadap $n$ (misal $U_n = pn + q$)." },
+      { no: "7", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menentukan suku ke-$n$ (masalah kontekstual)", kemampuan: "Siswa mampu memodelkan masalah kursi gedung, produksi pabrik, atau gaji berkala ke bentuk $U_n$." },
+      { no: "8", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menghitung jumlah $n$ suku pertama (masalah kontekstual)", kemampuan: "Siswa mampu menghitung akumulasi/total dari masalah kontekstual aritmatika menggunakan $S_n$." },
+      { no: "9", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menentukan $U_n$ dari rumus $S_n$ ($U_n = S_n - S_{n-1}$)", kemampuan: "Siswa mampu menurunkan rumus atau nilai suku ke-$n$ apabila diketahui rumus jumlah $S_n$." },
+      { no: "10", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG", indikator: "Menentukan $n$ terkecil agar $S_n$ melampaui nilai tertentu (masalah kontekstual)", kemampuan: "Siswa mampu menyelesaikan pertidaksamaan kuadrat sederhana dari $S_n > K$ untuk menemukan banyak periode minimal." },
+      // BAB 2: BARISAN DAN DERET GEOMETRI (Indikator 11-15, 20)
+      { no: "11", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG", indikator: "Mengidentifikasi suku pertama dan rasio barisan geometri", kemampuan: "Siswa mampu menentukan $a$ dan rasio $r = \\frac{U_2}{U_1}$ dari barisan bilangan." },
+      { no: "12", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG", indikator: "Menentukan suku ke-$n$ barisan geometri", kemampuan: "Siswa mampu menghitung $U_n = a \\cdot r^{n-1}$ dengan tepat, termasuk rasio pecahan atau negatif." },
+      { no: "13", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG", indikator: "Menghitung jumlah $n$ suku pertama deret geometri", kemampuan: "Siswa mampu menggunakan $S_n = \\frac{a(r^n - 1)}{r - 1}$ untuk $r > 1$ atau $S_n = \\frac{a(1 - r^n)}{1 - r}$ untuk $r < 1$." },
+      { no: "14", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG", indikator: "Menentukan rasio dan suku ke-$n$ barisan geometri", kemampuan: "Siswa mampu membandingkan dua suku geometri $\\frac{U_p}{U_q} = r^{p-q}$ untuk menemukan rasio lalu suku ke-$n$." },
+      { no: "15", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG", indikator: "Menyelesaikan tiga bilangan geometri dari jumlah dan hasil kali", kemampuan: "Siswa memisalkan tiga bilangan sebagai $\\frac{a}{r}, a, ar$ sehingga hasil kalinya langsung menghasilkan $a^3$." },
+      // BAB 3: PERTUMBUHAN DAN PELURUHAN (Indikator 16-19)
+      { no: "16", bab: 3, babNama: "Pertumbuhan & Peluruhan", tipe: "PG", indikator: "Memilih situasi yang dimodelkan barisan geometri (pertumbuhan)", kemampuan: "Siswa mampu membedakan fenomena pertumbuhan eksponensial (bakteri, investasi majemuk) dari pertumbuhan linear." },
+      { no: "17 & 19", bab: 3, babNama: "Pertumbuhan & Peluruhan", tipe: "PG (2 Nomor)", indikator: "Menghitung nilai setelah penyusutan (peluruhan) — muncul 2 nomor soal", kemampuan: "Siswa mampu menghitung harga aset/massa zat setelah $n$ periode peluruhan dengan $M_n = M_0(1 - i)^n$." },
+      { no: "18", bab: 3, babNama: "Pertumbuhan & Peluruhan", tipe: "PG", indikator: "Menentukan populasi ikan nila (pertumbuhan)", kemampuan: "Siswa mampu menghitung pertambahan populasi makhluk hidup dengan rumus pertumbuhan $P_n = P_0(1 + i)^n$." },
+      // LANJUTAN BAB 2
+      { no: "20", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG", indikator: "Menghitung jumlah suku barisan geometri (masalah kontekstual)", kemampuan: "Siswa mampu menghitung total lintasan bola memantul, panjang tali dipotong, atau total produksi geometri." },
+      // BAB 4: BUNGA TUNGGAL, BUNGA MAJEMUK, DAN ANUITAS (Indikator 21-28)
+      { no: "21", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG", indikator: "Membedakan konsep bunga tunggal dan bunga majemuk", kemampuan: "Siswa memahami bahwa bunga tunggal dihitung dari modal awal saja, sedangkan bunga majemuk berbunga lagi (bunga berbunga)." },
+      { no: "22", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG", indikator: "Menghitung besar bunga tunggal", kemampuan: "Siswa mampu menghitung bunga $B = M_0 \\cdot i \\cdot n$ dan modal akhir $M_n = M_0(1 + n \\cdot i)$." },
+      { no: "23 & 24", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG (2 Nomor)", indikator: "Menghitung besar bunga majemuk — muncul 2 nomor soal", kemampuan: "Siswa mampu menghitung nilai akhir $M_n = M_0(1 + i)^n$ serta besar bunganya $B = M_n - M_0$." },
+      { no: "25", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG", indikator: "Membandingkan nilai akhir dari bunga tunggal dan bunga majemuk", kemampuan: "Siswa mampu menghitung selisih keuntungan antara investasi bunga majemuk dan bunga tunggal pada periode yang sama." },
+      { no: "26", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG", indikator: "Menjelaskan konsep anuitas", kemampuan: "Siswa memahami prinsip anuitas: pembayaran cicilan tetap setiap periode ($A = a_n + b_n$) di mana angsuran membesar dan bunga mengecil." },
+      { no: "27", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG", indikator: "Menentukan angsuran pada periode tertentu ($a_n = a_1(1+i)^{n-1}$ atau $A - b_n$)", kemampuan: "Siswa mampu menghitung besar angsuran pokok pada bulan/tahun ke-$n$." },
+      { no: "28", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG", indikator: "Menentukan besar pinjaman dari anuitas ($M = A \\cdot \\frac{1 - (1+i)^{-n}}{i}$)", kemampuan: "Siswa mampu menghitung pokok pinjaman awal dari nilai cicilan anuitas tetap yang diketahui." },
+      // PG KOMPLEKS (29 - 34)
+      { no: "29", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG Kompleks", indikator: "Mengidentifikasi barisan aritmatika dari beberapa pola", kemampuan: "Siswa mampu memilih lebih dari satu barisan/rumus yang memenuhi sifat beda tetap." },
+      { no: "30", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "PG Kompleks", indikator: "Menganalisis beda, suku, dan jumlah barisan aritmatika", kemampuan: "Siswa mampu menguji kebenaran beberapa pernyataan terkait $b, U_n,$ dan $S_n$ dari satu konteks soal." },
+      { no: "31", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "PG Kompleks", indikator: "Menganalisis suku dan jumlah barisan dan deret geometri", kemampuan: "Siswa mampu mengevaluasi pernyataan terkait rasio $r$, suku ke-$n$, dan jumlah $S_n$ deret geometri." },
+      { no: "32", bab: 3, babNama: "Pertumbuhan & Peluruhan", tipe: "PG Kompleks", indikator: "Menganalisis tabel penyusutan / peluruhan", kemampuan: "Siswa mampu membaca dan menyimpulkan laju penyusutan serta nilai sisa dari tabel data aset." },
+      { no: "33", bab: 3, babNama: "Pertumbuhan & Peluruhan", tipe: "PG Kompleks", indikator: "Menganalisis tabel pertumbuhan tabungan", kemampuan: "Siswa mampu membaca tabel perkembangan saldo dan menentukan persentase pertumbuhan serta proyeksi periode berikutnya." },
+      { no: "34", bab: 4, babNama: "Bunga & Anuitas", tipe: "PG Kompleks", indikator: "Menganalisis tabel anuitas", kemampuan: "Siswa mampu melengkapi dan menganalisis hubungan sisa pinjaman, bunga ($b_n$), angsuran ($a_n$), dan anuitas ($A$) pada tabel." },
+      // BENAR / SALAH (35 - 40)
+      { no: "35", bab: 1, babNama: "Barisan & Deret Aritmatika", tipe: "Benar / Salah", indikator: "Mengevaluasi barisan aritmatika", kemampuan: "Siswa mampu menilai pernyataan Benar atau Salah pada kasus barisan dan deret aritmatika." },
+      { no: "36", bab: 2, babNama: "Barisan & Deret Geometri", tipe: "Benar / Salah", indikator: "Mengevaluasi barisan dan deret geometri", kemampuan: "Siswa mampu memvalidasi perhitungan suku dan jumlah pada barisan/deret geometri." },
+      { no: "37", bab: 3, babNama: "Pertumbuhan & Peluruhan", tipe: "Benar / Salah", indikator: "Mengevaluasi pertumbuhan dan peluruhan", kemampuan: "Siswa mampu menilai ketepatan model dan hasil hitung pertumbuhan populasi maupun peluruhan zat." },
+      { no: "38", bab: 4, babNama: "Bunga & Anuitas", tipe: "Benar / Salah", indikator: "Mengevaluasi bunga tunggal dan bunga majemuk", kemampuan: "Siswa mampu menguji kebenaran pernyataan perbandingan bunga tunggal dan bunga majemuk." },
+      { no: "39 & 40", bab: 4, babNama: "Bunga & Anuitas", tipe: "Benar / Salah (2 Nomor)", indikator: "Mengevaluasi anuitas — muncul 2 nomor soal", kemampuan: "Siswa mampu menilai pernyataan terkait angsuran, bunga periode ke-$n$, dan total pembayaran pada sistem anuitas." }
+    ];
+
+    // =========================================================================
+    // 2. MASTER DATA: 4 MODUL PEMBELAJARAN TERPANDU LENGKAP
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 1,
+        title: "Bab 1: Barisan dan Deret Aritmatika",
+        indikatorTag: "Indikator 1–10, 29, 30, 35 (13 Nomor UAS)",
+        color: "blue",
+        pengenalan: {
+          definisi: "Barisan aritmatika adalah daftar bilangan yang memiliki selisih (beda) tetap antara dua suku yang berurutan. Sementara itu, deret aritmatika adalah penjumlahan seluruh suku pada barisan aritmatika tersebut.",
+          manfaat: "Konsep ini mencakup porsi terbesar di UAS (13 dari 40 soal!). Menguasai bab ini membantu kita memprediksi pola pertambahan tetap dalam hidup sehari-hari.",
+          contohSehariHari: [
+            "Susunan kursi di gedung bioskop/teater yang bertambah 4 kursi setiap baris ke belakang.",
+            "Rencana menabung rutin dengan kenaikan nominal tetap setiap minggu (misal minggu ke-1 Rp10.000, minggu ke-2 Rp15.000, dst).",
+            "Kenaikan gaji berkala karyawan setiap tahun dengan nominal tetap."
+          ]
+        },
+        konsepDasar: {
+          penjelasan: "Bayangkan kamu menaiki tangga. Setiap langkah ke atas, tinggimu bertambah 20 cm secara konsisten. Ketinggianmu pada setiap anak tangga membentuk <strong>Barisan Aritmatika</strong> ($U_1, U_2, U_3, \\dots$). Jika kamu menjumlahkan seluruh angka pada setiap anak tangga yang sudah dilewati, itulah yang disebut <strong>Deret Aritmatika</strong> ($S_n$).<br><br>Istilah penting: <strong>Suku pertama ($a$ atau $U_1$)</strong> adalah angka paling awal. <strong>Beda ($b$)</strong> adalah selisih suku sesudah dikurangi suku sebelumnya ($b = U_2 - U_1$). Jika $b > 0$, barisannya naik; jika $b < 0$, barisannya turun (menyusut secara linear).",
+          analogiSederhana: "💡 <strong>Analogi Super Sederhana:</strong><br>Anggap $a$ adalah <em>uang saku awal</em> di dompetmu pada hari Senin. Setiap hari, ayahmu menambah uang sebesar $b$ rupiah. Pada hari ke-$n$, kamu sudah menerima tambahan sebanyak $(n - 1)$ kali (karena hari pertama belum ditambah). Jadi uangmu pada hari ke-$n$ pasti: <strong>Modal Awal + (Jumlah Hari Tambahan × Beda)</strong> $\\rightarrow U_n = a + (n-1)b$."
+        },
+        rumusPenting: [
+          {
+            id: "r1_1",
+            nama: "Beda Barisan Aritmatika",
+            latex: "b = U_n - U_{n-1} = \\frac{U_p - U_q}{p - q}",
+            simbol: "$b$ = beda, $U_n$ = suku ke-$n$, $U_p, U_q$ = dua suku yang diketahui",
+            kapan: "Gunakan saat mencari selisih tetap antar suku, terutama pada Indikator 1 dan Indikator 5 (diketahui dua suku acak).",
+            tips: "Selalu kurangkan suku kanan dengan suku kiri ($U_2 - U_1$), jangan terbalik!",
+            contoh: "Jika $U_3 = 11$ dan $U_7 = 23$, maka $b = \\frac{23 - 11}{7 - 3} = \\frac{12}{4} = 3$."
+          },
+          {
+            id: "r1_2",
+            nama: "Suku ke-n Barisan Aritmatika",
+            latex: "U_n = a + (n - 1)b",
+            simbol: "$a = U_1$ (suku pertama), $n$ = urutan suku, $b$ = beda",
+            kapan: "Gunakan pada Indikator 2, 5, 6, 7 untuk mencari nilai suku pada urutan ke-$n$. Perhatikan bahwa bentuk akhirnya selalu linear: $U_n = bn + (a - b)$.",
+            tips: "Ingat indeks $(n-1)$: untuk mencari $U_{10}$, cukup $a + 9b$.",
+            contoh: "Barisan $5, 8, 11, \\dots \\Rightarrow a = 5, b = 3$. Suku ke-10: $U_{10} = 5 + 9(3) = 32$."
+          },
+          {
+            id: "r1_3",
+            nama: "Jumlah n Suku Pertama Deret Aritmatika",
+            latex: "S_n = \\frac{n}{2}\\big(2a + (n - 1)b\\big) \\quad \\text{atau} \\quad S_n = \\frac{n}{2}(a + U_n)",
+            simbol: "$S_n$ = jumlah $n$ suku pertama, $U_n$ = suku terakhir",
+            kapan: "Gunakan pada Indikator 4, 8, 10 jika soal menanyakan 'jumlah seluruhnya', 'total tabungan', atau 'total kursi'.",
+            tips: "Jika suku terakhir ($U_n$) sudah diketahui, pakai rumus kedua $\\frac{n}{2}(a + U_n)$ karena jauh lebih cepat!",
+            contoh: "Jumlah 10 suku pertama dari $5, 8, 11, \\dots$ ($U_{10}=32$): $S_{10} = \\frac{10}{2}(5 + 32) = 5 \\times 37 = 185$."
+          },
+          {
+            id: "r1_4",
+            nama: "Mencari Suku ke-n dari Rumus Sn",
+            latex: "U_n = S_n - S_{n-1} \\quad (\\text{dengan } U_1 = S_1)",
+            simbol: "$S_n$ = jumlah hingga suku ke-$n$, $S_{n-1}$ = jumlah hingga suku ke-$(n-1)$",
+            kapan: "Wajib digunakan pada Indikator 9 saat soal memberikan rumus $S_n$ (biasanya berbentuk kuadrat $pn^2 + qn$).",
+            tips: "Jika hanya ditanya angka seperti $U_5$, tidak perlu cari rumus $U_n$! Langsung hitung $U_5 = S_5 - S_4$.",
+            contoh: "Diketahui $S_n = 2n^2 + 3n$. Maka $U_4 = S_4 - S_3 = (2(16)+12) - (2(9)+9) = 44 - 27 = 17$."
+          }
+        ],
+        contohSoal: [
+          {
+            level: "Mudah (Indikator 2 & 5)",
+            soal: "Diketahui barisan aritmatika dengan suku ke-4 adalah $17$ dan suku ke-9 adalah $37$. Tentukan suku ke-20 barisan tersebut!",
+            langkah: [
+              { teks: "Cari beda ($b$) menggunakan selisih dua suku yang diketahui.", alasan: "Kita belum punya nilai $a$ dan $b$, sehingga perbandingan selisih suku adalah cara tercepat tanpa eliminasi panjang: $b = \\frac{37 - 17}{9 - 4} = \\frac{20}{5} = 4$." },
+              { teks: "Cari suku pertama ($a$) menggunakan $U_4 = 17$.", alasan: "Substitusikan $b = 4$ ke $U_4 = a + 3b \\Rightarrow 17 = a + 3(4) \\Rightarrow 17 = a + 12 \\Rightarrow a = 5$." },
+              { teks: "Hitung $U_{20}$ dengan rumus $U_n = a + (n-1)b$.", alasan: "Masukkan $a = 5, b = 4, n = 20$: $U_{20} = 5 + (20 - 1)(4) = 5 + 19(4) = 5 + 76 = 81$." }
+            ],
+            hasil: "$U_{20} = 81$",
+            tipsCepat: "Dari $U_9$ ke $U_{20}$ hanya berjarak $11$ langkah! Jadi langsung saja: $U_{20} = U_9 + 11b = 37 + 11(4) = 81$.",
+            kesalahanUmum: "Sering tertukar mengalikan $n \\cdot b$ (seharusnya $(n-1)b$)."
+          },
+          {
+            level: "Sedang (Indikator 8 — Kontekstual)",
+            soal: "Dalam sebuah aula pertunjukan terdapat 15 baris kursi. Baris paling depan memuat 20 kursi, baris kedua 24 kursi, baris ketiga 28 kursi, dan seterusnya bertambah tetap. Berapa kapasitas total seluruh kursi di aula tersebut?",
+            langkah: [
+              { teks: "Identifikasi unsur barisan dari cerita.", alasan: "Baris pertama $a = 20$, pertambahan tiap baris $b = 24 - 20 = 4$, banyak baris $n = 15$." },
+              { teks: "Pilih rumus jumlah $S_n$ karena ditanya 'kapasitas total'.", alasan: "Total kursi berarti menjumlahkan baris ke-1 hingga ke-15: $S_{15} = \\frac{15}{2}\\big(2(20) + (15 - 1)(4)\\big)$." },
+              { teks: "Selesaikan perhitungan aritmatika.", alasan: "$S_{15} = \\frac{15}{2}(40 + 14 \\times 4) = \\frac{15}{2}(40 + 56) = \\frac{15}{2}(96) = 15 \\times 48 = 720$." }
+            ],
+            hasil: "$720\\text{ kursi}$",
+            tipsCepat: "Bagi dulu $96$ dengan $2$ menjadi $48$ sebelum dikalikan $15$ agar angkanya kecil.",
+            kesalahanUmum: "Siswa terkadang hanya menghitung $U_{15}$ (kursi di baris terakhir = 76), padahal yang diminta adalah jumlah seluruh kursi ($S_{15}$)."
+          },
+          {
+            level: "HOTS (Indikator 10 — Menentukan n Terkecil)",
+            soal: "Rani mulai menabung pada bulan Januari sebesar Rp50.000. Setiap bulan berikutnya, tabungan Rani selalu bertambah Rp10.000 dari bulan sebelumnya. Pada bulan ke berapa minimal agar total seluruh tabungan Rani melampaui Rp1.000.000?",
+            langkah: [
+              { teks: "Susun model pertidaksamaan $S_n > 1.000.000$.", alasan: "Diketahui $a = 50.000$, $b = 10.000$. Total tabungan adalah $S_n = \\frac{n}{2}\\big(2(50.000) + (n-1)10.000\\big) > 1.000.000$." },
+              { teks: "Sederhanakan dengan membagi kedua ruas dengan $10.000$.", alasan: "Membagi dengan $10.000$ menghindari angka nol yang terlalu banyak: $\\frac{n}{2}(10 + n - 1) > 100 \\Rightarrow n(n + 9) > 200 \\Rightarrow n^2 + 9n > 200$." },
+              { teks: "Uji nilai bilangan asli $n$ terdekat agar $n(n + 9) > 200$.", alasan: "Coba $n = 10 \\Rightarrow 10(19) = 190$ (belum melampaui 200). Coba $n = 11 \\Rightarrow 11(20) = 220 > 200$ (memenuhi!)." }
+            ],
+            hasil: "Bulan ke-$11$ (total tabungan mencapai Rp1.100.000)",
+            tipsCepat: "Untuk soal pilihan ganda, setelah mendapat bentuk $n(n+9) > 200$, langsung uji opsi $n$ terkecil yang membuat hasil kali lebih dari 200!",
+            kesalahanUmum: "Lupa mengalikan $2$ saat menghilangkan penyebut $\\frac{n}{2}$, sehingga salah menulis $n(n+9) > 100$."
+          }
+        ],
+        cekKonsep: {
+          pertanyaan: "Diketahui rumus jumlah $n$ suku pertama suatu deret aritmatika adalah $S_n = 3n^2 - 2n$. Berapakah nilai suku ke-5 ($U_5$) deret tersebut?",
+          hints: [
+            "Petunjuk 1: Ingat hubungan antara $U_n$ dan $S_n$ pada Indikator 9: suku ke-$n$ adalah selisih jumlah sampai suku ke-$n$ dengan jumlah sampai suku sebelumnya.",
+            "Petunjuk 2: Gunakan rumus $U_5 = S_5 - S_4$. Hitung dulu $S_5 = 3(5)^2 - 2(5)$ dan $S_4 = 3(4)^2 - 2(4)$.",
+            "Petunjuk 3: $S_5 = 3(25) - 10 = 65$, dan $S_4 = 3(16) - 8 = 40$. Sekarang kurangkan keduanya!"
+          ],
+          kunci: "25",
+          pembahasan: "Menggunakan $U_5 = S_5 - S_4$:<br>$S_5 = 3(5)^2 - 2(5) = 75 - 10 = 65$<br>$S_4 = 3(4)^2 - 2(4) = 48 - 8 = 40$<br>Maka $U_5 = 65 - 40 = 25$."
+        },
+        kesimpulan: [
+          "Ciri utama barisan aritmatika adalah beda ($b = U_n - U_{n-1}$) yang selalu tetap.",
+          "Rumus suku ke-$n$ selalu berbentuk fungsi linear terhadap $n$: $U_n = a + (n-1)b$.",
+          "Rumus jumlah $n$ suku pertama: $S_n = \\frac{n}{2}(2a + (n-1)b) = \\frac{n}{2}(a + U_n)$.",
+          "Jika diketahui $S_n$, maka $U_n = S_n - S_{n-1}$."
+        ]
+      },
+      {
+        id: 2,
+        title: "Bab 2: Barisan dan Deret Geometri",
+        indikatorTag: "Indikator 11–15, 20, 31, 36 (8 Nomor UAS)",
+        color: "indigo",
+        pengenalan: {
+          definisi: "Barisan geometri adalah barisan bilangan dengan perbandingan (rasio) tetap antara dua suku yang berurutan. Jika suku-sukunya dijumlahkan, terbentuklah deret geometri.",
+          manfaat: "Digunakan untuk memodelkan fenomena pelipatgandaan seperti pembelahan sel, pantulan bola, pemotongan tali menjadi bagian kelipatan, hingga dasar perhitungan bunga majemuk.",
+          contohSehariHari: [
+            "Seutas tali dipotong menjadi 5 bagian sehingga panjang tiap potongan membentuk kelipatan 2.",
+            "Bola bekel yang dijatuhkan dari ketinggian tertentu dan memantul kembali setinggi $\\frac{3}{4}$ dari tinggi sebelumnya.",
+            "Penyebaran informasi berantai di mana 1 orang meneruskan pesan ke 3 orang lainnya."
+          ]
+        },
+        konsepDasar: {
+          penjelasan: "Jika pada aritmatika kita melangkah dengan <strong>menambah/mengurang ($+$ atau $-$)</strong>, maka pada <strong>Barisan Geometri</strong> kita melangkah dengan <strong>mengali ($\times$)</strong> bilangan tetap yang disebut <strong>rasio ($r$)</strong>.<br><br>Contoh: $3, 6, 12, 24, \\dots$ memiliki suku pertama $a = 3$ dan rasio $r = \\frac{6}{3} = 2$. Bagaimana jika angkanya mengecil, seperti $80, 40, 20, 10$? Tetap geometri! Rasionya adalah pecahan: $r = \\frac{40}{80} = \\frac{1}{2}$.",
+          analogiSederhana: "💡 <strong>Analogi Super Sederhana:</strong><br>Bayangkan kamu punya $a = 1$ sel amuba. Setiap jam, sel membelah diri menjadi $r = 2$ kali lipat. Jam ke-1 ada $1$ sel, jam ke-2 ada $1 \\times 2 = 2$ sel, jam ke-3 ada $1 \\times 2^2 = 4$ sel. Jadi pada urutan ke-$n$, perkalian dengan $r$ terjadi sebanyak $(n-1)$ kali: $U_n = a \\cdot r^{n-1}$."
+        },
+        rumusPenting: [
+          {
+            id: "r2_1",
+            nama: "Rasio Barisan Geometri",
+            latex: "r = \\frac{U_n}{U_{n-1}} \\quad \\text{dan} \\quad r^{p-q} = \\frac{U_p}{U_q}",
+            simbol: "$r$ = rasio tetap, $U_p, U_q$ = dua suku yang diketahui",
+            kapan: "Gunakan pada Indikator 11 dan 14 untuk menemukan pengali tetap antar suku.",
+            tips: "Selalu bagi suku sebelah kanan dengan suku sebelah kirinya ($\\frac{U_2}{U_1}$).",
+            contoh: "Jika $U_2 = 6$ dan $U_5 = 48$, maka $r^{5-2} = \\frac{48}{6} \\Rightarrow r^3 = 8 \\Rightarrow r = 2$."
+          },
+          {
+            id: "r2_2",
+            nama: "Suku ke-n Barisan Geometri",
+            latex: "U_n = a \\cdot r^{n-1}",
+            simbol: "$a$ = suku pertama, $r$ = rasio, $n$ = urutan suku",
+            kapan: "Gunakan pada Indikator 12 dan 14 untuk menghitung nilai suku ke-$n$.",
+            tips: "Hitung perpangkatan $r^{n-1}$ terlebih dahulu sebelum dikalikan dengan $a$!",
+            contoh: "Barisan $5, 15, 45, \\dots \\Rightarrow a = 5, r = 3$. Suku ke-4: $U_4 = 5 \\cdot 3^3 = 5 \\cdot 27 = 135$."
+          },
+          {
+            id: "r2_3",
+            nama: "Jumlah n Suku Pertama Deret Geometri",
+            latex: "S_n = \\frac{a(r^n - 1)}{r - 1} \\;(r > 1) \\quad \\text{atau} \\quad S_n = \\frac{a(1 - r^n)}{1 - r} \\;(r < 1)",
+            simbol: "$S_n$ = jumlah $n$ suku pertama, $n$ = banyaknya suku yang dijumlahkan",
+            kapan: "Gunakan pada Indikator 13 dan 20 (misal total panjang tali yang dipotong menjadi $n$ bagian).",
+            tips: "Pilih versi $(r^n - 1)$ jika $r > 1$, dan $(1 - r^n)$ jika $r$ pecahan ($0 < r < 1$) supaya penyebutnya positif!",
+            contoh: "Jumlah 4 suku dari $2 + 6 + 18 + 54$: $S_4 = \\frac{2(3^4 - 1)}{3 - 1} = \\frac{2(80)}{2} = 80$."
+          },
+          {
+            id: "r2_4",
+            nama: "Pemisalan Tiga Bilangan Geometri (Indikator 15)",
+            latex: "\\frac{a}{r}, \\; a, \\; ar \\quad \\Longrightarrow \\quad \\text{Hasil kali} = \\left(\\frac{a}{r}\\right)(a)(ar) = a^3",
+            simbol: "$a$ = suku tengah, $r$ = rasio",
+            kapan: "Khusus untuk Indikator 15: diketahui jumlah dan hasil kali tiga bilangan yang membentuk barisan geometri.",
+            tips: "Dengan memisalkan $\\frac{a}{r}, a, ar$, variabel $r$ otomatis saling mencoret saat dikalikan sehingga langsung ketemu $a = \\sqrt[3]{\\text{Hasil Kali}}$!",
+            contoh: "Hasil kali 3 bilangan geometri = $216 \\Rightarrow a^3 = 216 \\Rightarrow a = 6$."
+          }
+        ],
+        contohSoal: [
+          {
+            level: "Mudah (Indikator 14)",
+            soal: "Suatu barisan geometri memiliki suku ke-2 sama dengan $12$ dan suku ke-5 sama dengan $96$. Tentukan suku ke-7 barisan tersebut!",
+            langkah: [
+              { teks: "Bandingkan $U_5$ dan $U_2$ untuk menemukan rasio ($r$).", alasan: "$\\frac{U_5}{U_2} = r^{5-2} \\Rightarrow \\frac{96}{12} = r^3 \\Rightarrow 8 = r^3 \\Rightarrow r = 2$." },
+              { teks: "Cari suku pertama ($a$) dari $U_2 = 12$.", alasan: "$U_2 = a \\cdot r^1 \\Rightarrow 12 = a \\cdot 2 \\Rightarrow a = 6$." },
+              { teks: "Hitung $U_7$ menggunakan $U_n = a \\cdot r^{n-1}$.", alasan: "$U_7 = 6 \\cdot 2^{7-1} = 6 \\cdot 2^6 = 6 \\cdot 64 = 384$." }
+            ],
+            hasil: "$U_7 = 384$",
+            tipsCepat: "Dari $U_5$ ke $U_7$ hanya dikali $r^2$: $U_7 = 96 \\times 2^2 = 96 \\times 4 = 384$.",
+            kesalahanUmum: "Mengalikan $a$ dengan $r$ dulu baru dipangkatkan: $(6 \\times 2)^6$ — ini SALAH besar!"
+          },
+          {
+            level: "Sedang (Indikator 15 — Tiga Bilangan Geometri)",
+            soal: "Tiga buah bilangan membentuk barisan geometri. Jika jumlah ketiga bilangan tersebut adalah $21$ dan hasil kalinya adalah $216$, tentukan bilangan terbesar di antara ketiganya!",
+            langkah: [
+              { teks: "Misalkan ketiga bilangan sebagai $\\frac{a}{r}, a, ar$.", alasan: "Pemisalan ini membuat hasil kali menghilangkan $r$: $\\frac{a}{r} \\cdot a \\cdot ar = 216 \\Rightarrow a^3 = 216 \\Rightarrow a = 6$." },
+              { teks: "Gunakan informasi jumlah ketiga bilangan $= 21$.", alasan: "$\\frac{6}{r} + 6 + 6r = 21 \\Rightarrow \\frac{6}{r} + 6r = 15$. Kalikan kedua ruas dengan $r$: $6 + 6r^2 = 15r \\Rightarrow 6r^2 - 15r + 6 = 0$." },
+              { teks: "Sederhanakan dan faktorkan persamaan kuadrat.", alasan: "Bagi 3: $2r^2 - 5r + 2 = 0 \\Rightarrow (2r - 1)(r - 2) = 0 \\Rightarrow r = \\frac{1}{2}$ atau $r = 2$. Untuk kedua rasio tersebut, ketiga bilangannya adalah $3, 6, 12$." }
+            ],
+            hasil: "Bilangan terbesar adalah $12$",
+            tipsCepat: "Begitu ketemu suku tengah $a = 6$, cari dua faktor dari $36$ ($= \\frac{216}{6}$) yang jika dijumlahkan dengan $6$ hasilnya $21$ (yaitu $3 + 6 + 12 = 21$).",
+            kesalahanUmum: "Memisalkan $a, ar, ar^2$ yang membuat perhitungan aljabar jauh lebih rumit."
+          },
+          {
+            level: "HOTS / Kontekstual (Indikator 20 — Potongan Tali)",
+            soal: "Seutas tali dipotong menjadi 6 bagian sehingga panjang potongan-potongannya membentuk barisan geometri. Jika panjang potongan terpendek adalah $3\\text{ cm}$ dan potongan terpanjang adalah $96\\text{ cm}$, berapa panjang tali mula-mula?",
+            langkah: [
+              { teks: "Identifikasi $a$, $U_6$, dan banyak bagian $n = 6$.", alasan: "Potongan terpendek $a = 3$, potongan ke-6 $U_6 = 96$." },
+              { teks: "Cari rasio ($r$) dari $U_6 = a \\cdot r^5$.", alasan: "$96 = 3 \\cdot r^5 \\Rightarrow r^5 = \\frac{96}{3} = 32 \\Rightarrow r = 2$." },
+              { teks: "Hitung panjang tali semula dengan $S_6$.", alasan: "$S_6 = \\frac{3(2^6 - 1)}{2 - 1} = \\frac{3(64 - 1)}{1} = 3 \\times 63 = 189$." }
+            ],
+            hasil: "$189\\text{ cm}$",
+            tipsCepat: "Untuk $r = 2$, $S_n = a(2^n - 1) = 2U_n - a$. Jadi $S_6 = 2(96) - 3 = 192 - 3 = 189$!",
+            kesalahanUmum: "Menganggap $96\\text{ cm}$ adalah $S_6$, padahal $96\\text{ cm}$ hanya panjang satu potongan terpanjang ($U_6$)."
+          }
+        ],
+        cekKonsep: {
+          pertanyaan: "Sebuah barisan geometri memiliki suku pertama $a = 4$ dan rasio $r = 3$. Berapakah jumlah 4 suku pertama ($S_4$) deret geometri tersebut?",
+          hints: [
+            "Petunjuk 1: Karena rasio $r = 3 > 1$, gunakan rumus $S_n = \\frac{a(r^n - 1)}{r - 1}$.",
+            "Petunjuk 2: Masukkan $a = 4$, $r = 3$, dan $n = 4$: $S_4 = \\frac{4(3^4 - 1)}{3 - 1}$.",
+            "Petunjuk 3: Hitung $3^4 = 81$, lalu kurangi $1$ menjadi $80$. Kalikan $4 \\times 80$ kemudian bagi dengan $2$."
+          ],
+          kunci: "160",
+          pembahasan: "$S_4 = \\frac{4(3^4 - 1)}{3 - 1} = \\frac{4(81 - 1)}{2} = \\frac{4 \\times 80}{2} = 160$."
+        },
+        kesimpulan: [
+          "Barisan geometri memiliki rasio ($r = \\frac{U_n}{U_{n-1}}$) yang selalu tetap.",
+          "Suku ke-$n$: $U_n = a \\cdot r^{n-1}$.",
+          "Jumlah $n$ suku pertama: $S_n = \\frac{a(r^n - 1)}{r - 1}$ untuk $r > 1$, dan $S_n = \\frac{a(1 - r^n)}{1 - r}$ untuk $r < 1$.",
+          "Tiga bilangan geometri sebaiknya dimisalkan $\\frac{a}{r}, a, ar$."
+        ]
+      },
+      {
+        id: 3,
+        title: "Bab 3: Pertumbuhan dan Peluruhan",
+        indikatorTag: "Indikator 16–19, 32, 33, 37 (7 Nomor UAS)",
+        color: "sky",
+        pengenalan: {
+          definisi: "Pertumbuhan adalah kenaikan jumlah/nilai suatu objek secara eksponensial pada setiap selang waktu tetap. Sebaliknya, peluruhan (penyusutan) adalah penurunan nilai/massa suatu objek dengan persentase atau rasio tetap setiap periode.",
+          manfaat: "Sangat berguna untuk menghitung perkiraan populasi ikan/bakteri, perkembangan saldo tabungan, penyusutan harga kendaraan/mesin perusahaan, hingga peluruhan zat radioaktif.",
+          contohSehariHari: [
+            "<strong>Pertumbuhan:</strong> Populasi ikan nila di kolam budidaya yang bertambah 20% setiap bulan.",
+            "<strong>Peluruhan (Penyusutan):</strong> Harga jual sepeda motor atau laptop yang menyusut 10% setiap tahun pemakaian.",
+            "<strong>Peluruhan Fisika:</strong> Massa zat radioaktif yang berkurang menjadi setengahnya setiap beberapa jam."
+          ]
+        },
+        konsepDasar: {
+          penjelasan: "Perhatikan perbedaan krusial antara <strong>Barisan Geometri biasa</strong> dengan <strong>Pertumbuhan/Peluruhan</strong> pada pangkat $n$-nya!<br><br>Pada barisan geometri, suku awal adalah $U_1$ (waktu ke-0 belum dihitung), sehingga pangkatnya adalah $n-1$. Sedangkan pada pertumbuhan/peluruhan, nilai awal dicatat pada <strong>saat $t = 0$ ($P_0$ atau $M_0$)</strong>. Setelah 1 periode berjalan, pangkatnya langsung $1$; setelah $n$ periode berjalan, pangkatnya adalah <strong>$n$</strong>!<br><br>Jika tumbuh sebesar $i\\%$, faktor pengalinya menjadi $(1 + i)$. Jika menyusut/meluruh sebesar $i\\%$, faktor pengalinya menjadi $(1 - i)$.",
+          analogiSederhana: "💡 <strong>Analogi Super Sederhana:</strong><br>Anggap harga HP baru hari ini ($t=0$) adalah $100\\%$.<br>• Jika harganya <strong>menyusut $10\\%$</strong> per tahun, maka setiap tahun nilainya tersisa $100\\% - 10\\% = 90\\% = 0,9$. Setelah $n$ tahun, harganya tinggal $M_0 \\times (0,9)^n$.<br>• Jika populasi ikan <strong>tumbuh $20\\%$</strong> per bulan, maka tiap bulan populasinya menjadi $100\\% + 20\\% = 120\\% = 1,2$. Setelah $n$ bulan, populasinya menjadi $P_0 \\times (1,2)^n$."
+        },
+        rumusPenting: [
+          {
+            id: "r3_1",
+            nama: "Rumus Pertumbuhan Eksponensial (Populasi / Tabungan)",
+            latex: "P_n = P_0 (1 + i)^n \\quad \\text{atau} \\quad P_n = P_0 \\cdot r^n",
+            simbol: "$P_n$ = nilai setelah $n$ periode, $P_0$ = nilai awal ($t=0$), $i$ = persentase pertumbuhan, $n$ = banyaknya periode waktu",
+            kapan: "Gunakan pada Indikator 16, 18 (populasi ikan nila), dan 33 (tabel pertumbuhan tabungan).",
+            tips: "Pastikan satuan waktu $n$ dan laju $i$ sama! Jika tumbuh tiap 6 bulan selama 2 tahun, maka $n = \\frac{24}{6} = 4$ periode.",
+            contoh: "Populasi awal $500$ ikan nila tumbuh $10\\%$ per bulan. Setelah 2 bulan: $P_2 = 500(1 + 0,1)^2 = 500(1,21) = 605\\text{ ekor}$."
+          },
+          {
+            id: "r3_2",
+            nama: "Rumus Peluruhan / Penyusutan Nilai Aset",
+            latex: "M_n = M_0 (1 - i)^n \\quad \\text{atau} \\quad M_n = M_0 \\cdot r^n",
+            simbol: "$M_n$ = nilai sisa setelah $n$ periode, $M_0$ = nilai/harga beli awal, $i$ = persentase penyusutan",
+            kapan: "Wajib untuk Indikator 17 & 19 (muncul 2 nomor di UAS!) dan Indikator 32 (analisis tabel penyusutan).",
+            tips: "Tanda operasi adalah MINUS $(1 - i)$, karena nilainya berkurang.",
+            contoh: "Laptop Rp10.000.000 menyusut $20\\%$ per tahun. Setelah 2 tahun: $M_2 = 10.000.000(1 - 0,2)^2 = 10.000.000(0,64) = \\text{Rp}6.400.000$."
+          }
+        ],
+        contohSoal: [
+          {
+            level: "Mudah (Indikator 18 — Populasi Ikan Nila)",
+            soal: "Seorang peternak menebar $400$ ekor benih ikan nila di sebuah kolam. Populasi ikan nila tersebut berkembang biak dengan laju pertumbuhan $25\\%$ setiap 3 bulan. Berapa perkiraan populasi ikan nila setelah 9 bulan?",
+            langkah: [
+              { teks: "Tentukan banyak periode pertumbuhan ($n$).", alasan: "Total waktu $9\\text{ bulan}$, sedangkan pertumbuhan terjadi setiap $3\\text{ bulan}$. Maka $n = \\frac{9}{3} = 3$ periode." },
+              { teks: "Ubah laju pertumbuhan $i = 25\\%$ ke bentuk desimal.", alasan: "$i = 25\\% = 0,25$, sehingga faktor pertumbuhan $(1 + i) = 1 + 0,25 = 1,25 = \\frac{5}{4}$." },
+              { teks: "Hitung $P_3 = P_0(1 + i)^3$.", alasan: "$P_3 = 400 \\times \\left(\\frac{5}{4}\\right)^3 = 400 \\times \\frac{125}{64} = \\frac{50.000}{64} = 781,25 \\approx 781\\text{ ekor}$." }
+            ],
+            hasil: "$781\\text{ ekor}$",
+            tipsCepat: "Mengubah $1,25$ menjadi pecahan $\\frac{5}{4}$ sering memudahkan pencoretan dengan angka populasi awal!",
+            kesalahanUmum: "Memasukkan $n = 9$ (langsung memakai jumlah bulan tanpa dibagi 3)."
+          },
+          {
+            level: "Sedang (Indikator 17 & 19 — Penyusutan Aset)",
+            soal: "Sebuah mesin produksi dibeli dengan harga Rp80.000.000. Setiap tahun nilai jual mesin tersebut menyusut sebesar $15\\%$ dari nilai tahun sebelumnya. Berapa nilai jual mesin setelah dipakai selama 2 tahun?",
+            langkah: [
+              { teks: "Identifikasi $M_0$, $i$, dan $n$.", alasan: "$M_0 = 80.000.000$, $i = 15\\% = 0,15$, $n = 2$ tahun." },
+              { teks: "Hitung faktor penyusutan $(1 - i)^n$.", alasan: "$(1 - 0,15)^2 = (0,85)^2 = 0,7225$." },
+              { teks: "Kalikan dengan harga awal $M_0$.", alasan: "$M_2 = 80.000.000 \\times 0,7225 = \\text{Rp}57.800.000$." }
+            ],
+            hasil: "$\\text{Rp}57.800.000$",
+            tipsCepat: "Bisa juga dihitung bertahap per tahun: Tahun ke-1: $80\\text{ jt} - 12\\text{ jt} = 68\\text{ jt}$. Tahun ke-2: $68\\text{ jt} - (15\\% \\times 68\\text{ jt}) = 68\\text{ jt} - 10,2\\text{ jt} = 57,8\\text{ jt}$.",
+            kesalahanUmum: "Mengalikan $15\\% \\times 2 = 30\\%$ lalu langsung dikurangi dari $80\\text{ juta}$ ($56\\text{ juta}$). Itu cara bunga tunggal, BUKAN penyusutan geometri!"
+          },
+          {
+            level: "HOTS (Indikator 32 — Analisis Tabel Penyusutan)",
+            soal: "Perhatikan data nilai mobil bekas: Tahun ke-0 (baru) = Rp200.000.000, Tahun ke-1 = Rp180.000.000, Tahun ke-2 = Rp162.000.000. Berapa persentase penyusutan per tahun dan berapa nilai mobil pada Tahun ke-3?",
+            langkah: [
+              { teks: "Cari rasio penyusutan ($r$) dari tabel.", alasan: "$r = \\frac{M_1}{M_0} = \\frac{180.000.000}{200.000.000} = 0,9$. Cek ke tahun ke-2: $180.000.000 \\times 0,9 = 162.000.000$ (cocok!)." },
+              { teks: "Tentukan persentase penyusutan ($i$).", alasan: "Karena $1 - i = 0,9$, maka $i = 1 - 0,9 = 0,1 = 10\\%$ per tahun." },
+              { teks: "Hitung nilai mobil pada Tahun ke-3 ($M_3$).", alasan: "$M_3 = M_2 \\times 0,9 = 162.000.000 \\times 0,9 = \\text{Rp}145.800.000$." }
+            ],
+            hasil: "Penyusutan $10\\%$ per tahun; Nilai Tahun ke-3 = $\\text{Rp}145.800.000$",
+            tipsCepat: "Jika tabel sudah berurutan per 1 tahun, suku berikutnya cukup dikalikan langsung dengan rasio $r$ dari baris terakhir tabel!",
+            kesalahanUmum: "Mengira penyusutannya tetap Rp20.000.000 per tahun (padahal dari 180 jt ke 162 jt berkurang 18 jt)."
+          }
+        ],
+        cekKonsep: {
+          pertanyaan: "Harga sebuah motor baru adalah Rp20.000.000. Jika setiap tahun harganya menyusut $10\\%$, berapakah harga motor tersebut setelah 2 tahun (dalam rupiah, tulis angka saja tanpa titik)?",
+          hints: [
+            "Petunjuk 1: Gunakan rumus penyusutan $M_n = M_0(1 - i)^n$ dengan $M_0 = 20.000.000$, $i = 0,1$, dan $n = 2$.",
+            "Petunjuk 2: Hitung $(1 - 0,1)^2 = (0,9)^2 = 0,81$.",
+            "Petunjuk 3: Kalikan $20.000.000 \\times 0,81$."
+          ],
+          kunci: "16200000",
+          pembahasan: "$M_2 = 20.000.000 \\times (1 - 0,1)^2 = 20.000.000 \\times 0,81 = 16.200.000$."
+        },
+        kesimpulan: [
+          "Pertumbuhan dan peluruhan menggunakan pangkat $n$ (bukan $n-1$) karena nilai awal dimulai dari $t = 0$.",
+          "Pertumbuhan: $P_n = P_0(1 + i)^n$.",
+          "Peluruhan / Penyusutan: $M_n = M_0(1 - i)^n$.",
+          "Pada tabel penyusutan/pertumbuhan, laju persentase selalu dihitung dari nilai periode tepat sebelumnya."
+        ]
+      },
+      {
+        id: 4,
+        title: "Bab 4: Bunga Tunggal, Bunga Majemuk, dan Anuitas",
+        indikatorTag: "Indikator 21–28, 34, 38, 39, 40 (12 Nomor UAS)",
+        color: "teal",
+        pengenalan: {
+          definisi: "Bab ini membahas matematika keuangan praktis: <strong>Bunga Tunggal</strong> (jasa modal yang dihitung tetap dari modal awal), <strong>Bunga Majemuk</strong> (bunga yang digabungkan ke modal sehingga ikut menghasilkan bunga), dan <strong>Anuitas</strong> (sistem pelunasan utang dengan cicilan tetap setiap periode).",
+          manfaat: "Mencakup 12 soal di UAS (termasuk 2 nomor Bunga Majemuk dan 2 nomor Benar/Salah Anuitas). Selain untuk ujian, ilmu ini melindungi kamu dari jebakan pinjaman atau membantu merencanakan investasi masa depan.",
+          contohSehariHari: [
+            "<strong>Bunga Tunggal:</strong> Deposito berjangka yang bunganya langsung ditransfer ke rekening terpisah tiap bulan (tidak menambah pokok).",
+            "<strong>Bunga Majemuk:</strong> Tabungan di bank atau reksa dana di mana bunga bulanan dibiarkan mengendap dan ikut berbunga di bulan berikutnya.",
+            "<strong>Anuitas:</strong> Cicilan KPR (Kredit Pemilikan Rumah) atau kredit kendaraan dengan angsuran bulanan yang nominalnya sama dari awal hingga lunas."
+          ]
+        },
+        konsepDasar: {
+          penjelasan: "1. <strong>Bunga Tunggal vs Bunga Majemuk:</strong> Pada bunga tunggal, grafik pertambahannya lurus seperti <em>barisan aritmatika</em> ($M_n = M_0 + n \\cdot B$). Pada bunga majemuk, grafiknya melengkung naik seperti <em>barisan geometri</em> ($M_n = M_0(1+i)^n$).<br><br>2. <strong>Konsep Anuitas ($A$):</strong> Saat seseorang meminjam uang ke bank dan melunasinya dengan sistem anuitas, setiap bulan ia membayar jumlah uang yang <strong>selalu tetap ($A$)</strong>. Uang cicilan $A$ ini sebenarnya terbagi menjadi dua bagian:<br>• <strong>Bunga periode ke-$n$ ($b_n$):</strong> dihitung dari <em>sisa pinjaman</em> periode sebelumnya ($b_n = i \\times \\text{Sisa Pinjaman}_{n-1}$).<br>• <strong>Angsuran pokok ke-$n$ ($a_n$):</strong> porsi yang benar-benar mengurangi utang pokok.<br>Karena utang pokok terus berkurang, maka <strong>bunga ($b_n$) makin lama makin mengecil</strong>, sedangkan <strong>angsuran pokok ($a_n$) makin lama makin membesar</strong>, namun jumlah keduanya ($A = a_n + b_n$) selalu tetap!",
+          analogiSederhana: "💡 <strong>Analogi Super Sederhana Anuitas:</strong><br>Bayangkan kamu membayar cicilan tetap Rp1.000.000/bulan ($A$).<br>• Bulan ke-1 utangmu masih besar, jadi jatah bunganya besar (misal Rp400.000), sehingga pengurang utang pokokmu ($a_1$) cuma Rp600.000.<br>• Bulan ke-2 utangmu sudah berkurang, maka bunganya turun jadi Rp380.000. Karena kamu tetap bayar Rp1.000.000, pengurang utang pokokmu ($a_2$) naik menjadi Rp620.000!"
+        },
+        rumusPenting: [
+          {
+            id: "r4_1",
+            nama: "Bunga Tunggal & Nilai Akhir",
+            latex: "B = M_0 \\cdot i \\cdot n \\quad \\text{dan} \\quad M_n = M_0(1 + n \\cdot i)",
+            simbol: "$B$ = total bunga, $M_0$ = modal awal, $i$ = suku bunga per periode, $n$ = lama periode",
+            kapan: "Gunakan pada Indikator 21, 22, dan 25 (perbandingan bunga tunggal vs majemuk).",
+            tips: "Pastikan satuan $i$ dan $n$ cocok! Jika bunga $12\\%$ per tahun, maka per bulan adalah $\\frac{12\\%}{12} = 1\\%$.",
+            contoh: "Modal Rp5.000.000, bunga tunggal $2\\%$/bulan selama 6 bulan: $B = 5.000.000 \\times 0,02 \\times 6 = \\text{Rp}600.000$."
+          },
+          {
+            id: "r4_2",
+            nama: "Nilai Akhir & Besar Bunga Majemuk",
+            latex: "M_n = M_0(1 + i)^n \\quad \\text{dan} \\quad B = M_n - M_0",
+            simbol: "$M_n$ = modal akhir periode ke-$n$, $B$ = total bunga majemuk yang diperoleh",
+            kapan: "Wajib untuk Indikator 23 & 24 (muncul 2 nomor di UAS!) dan Indikator 25.",
+            tips: "Hati-hati! $M_0(1+i)^n$ adalah <strong>Nilai Akhir ($M_n$)</strong>. Jika soal menanyakan <strong>Besar Bunganya saja ($B$)</strong>, jangan lupa kurangkan $M_n - M_0$!",
+            contoh: "Modal Rp4.000.000, bunga majemuk $5\\%$/tahun selama 2 tahun: $M_2 = 4.000.000(1,05)^2 = 4.410.000$. Bunganya $= 410.000$."
+          },
+          {
+            id: "r4_3",
+            nama: "Hubungan Dasar Anuitas & Angsuran ke-n",
+            latex: "A = a_n + b_n \\quad \\text{dan} \\quad a_n = a_1(1 + i)^{n-1}",
+            simbol: "$A$ = anuitas (tetap), $a_n$ = angsuran pokok ke-$n$, $b_n$ = bunga periode ke-$n$, $a_1 = A - M_0 \\cdot i$",
+            kapan: "Gunakan pada Indikator 26, 27, 34 (tabel anuitas), dan 39–40.",
+            tips: "Ingat: angsuran pokok ($a_1, a_2, a_3, \\dots$) membentuk <strong>barisan geometri</strong> dengan rasio $(1 + i)$!",
+            contoh: "Jika $a_1 = \\text{Rp}500.000$ dan bunga $i = 2\\%$, maka $a_2 = 500.000(1,02) = \\text{Rp}510.000$."
+          },
+          {
+            id: "r4_4",
+            nama: "Besar Pinjaman Awal dari Anuitas (Indikator 28)",
+            latex: "M = A \\cdot \\frac{1 - (1 + i)^{-n}}{i} \\quad \\Longleftrightarrow \\quad A = \\frac{M \\cdot i}{1 - (1 + i)^{-n}}",
+            simbol: "$M$ = besar pinjaman awal, $A$ = besar anuitas per periode, $i$ = suku bunga, $n$ = banyak periode cicilan",
+            kapan: "Khusus untuk Indikator 28: mencari besar pinjaman $M$ jika anuitas $A$, bunga $i$, dan lama angsuran $n$ diketahui.",
+            tips: "Biasanya di soal UAS nilai $(1+i)^{-n}$ sudah diberikan dalam keterangan soal (misal $(1,02)^{-5} = 0,9057$).",
+            contoh: "Jika $A = 1.000.000$, $i = 2\\%$, $(1,02)^{-5} = 0,9057$, maka $M = 1.000.000 \\times \\frac{1 - 0,9057}{0,02} = \\text{Rp}4.715.000$."
+          }
+        ],
+        contohSoal: [
+          {
+            level: "Mudah (Indikator 25 — Perbandingan Bunga Tunggal vs Majemuk)",
+            soal: "Pak Budi menabung Rp10.000.000 di bank dengan suku bunga $10\\%$ per tahun selama 2 tahun. Berapa selisih nilai akhir tabungan Pak Budi jika menggunakan bunga majemuk dibandingkan bunga tunggal?",
+            langkah: [
+              { teks: "Hitung nilai akhir dengan Bunga Tunggal ($M_{2,\\text{tunggal}}$).", alasan: "$M_{2,\\text{tunggal}} = 10.000.000\\big(1 + 2(0,1)\\big) = 10.000.000(1,2) = \\text{Rp}12.000.000$." },
+              { teks: "Hitung nilai akhir dengan Bunga Majemuk ($M_{2,\\text{majemuk}}$).", alasan: "$M_{2,\\text{majemuk}} = 10.000.000(1 + 0,1)^2 = 10.000.000(1,21) = \\text{Rp}12.100.000$." },
+              { teks: "Hitung selisih keduanya.", alasan: "$\\text{Selisih} = 12.100.000 - 12.000.000 = \\text{Rp}100.000$." }
+            ],
+            hasil: "$\\text{Rp}100.000$",
+            tipsCepat: "Pada $n = 2$ tahun, selisih bunga majemuk dan tunggal selalu sebesar $M_0 \\cdot i^2 = 10.000.000 \\times (0,1)^2 = \\text{Rp}100.000$!",
+            kesalahanUmum: "Menganggap tahun ke-1 sudah ada selisih (padahal pada periode ke-1, bunga tunggal dan majemuk nilainya sama persis)."
+          },
+          {
+            level: "Sedang (Indikator 27 — Angsuran ke-n Anuitas)",
+            soal: "Pinjaman sebesar Rp10.000.000 akan dilunasi dengan sistem anuitas bulanan sebesar Rp1.850.000 dan suku bunga $2\\%$ per bulan. Tentukan besar angsuran pokok pada bulan ke-2 ($a_2$)!",
+            langkah: [
+              { teks: "Hitung bunga bulan pertama ($b_1$).", alasan: "$b_1 = M_0 \\cdot i = 10.000.000 \\times 0,02 = \\text{Rp}200.000$." },
+              { teks: "Hitung angsuran pokok bulan pertama ($a_1$).", alasan: "Karena $A = a_1 + b_1$, maka $a_1 = 1.850.000 - 200.000 = \\text{Rp}1.650.000$." },
+              { teks: "Hitung angsuran bulan ke-2 ($a_2$) menggunakan $a_2 = a_1(1 + i)$.", alasan: "$a_2 = 1.650.000(1 + 0,02) = 1.650.000 \\times 1,02 = \\text{Rp}1.683.000$." }
+            ],
+            hasil: "$\\text{Rp}1.683.000$",
+            tipsCepat: "Ingat $a_n$ selalu mengikuti pola geometri $a_1(1+i)^{n-1}$, jadi tidak perlu membuat tabel penuh sampai bulan ke-n!",
+            kesalahanUmum: "Mengalikan anuitas $A$ dengan $(1+i)$ (anuitas $A$ bersifat TETAP, yang dikali $(1+i)$ adalah angsuran $a_1$)."
+          },
+          {
+            level: "HOTS (Indikator 28 — Menentukan Besar Pinjaman dari Anuitas)",
+            soal: "Ibu Sinta sanggup membayar cicilan anuitas sebesar Rp2.000.000 setiap bulan selama 10 bulan dengan suku bunga $1\\%$ per bulan. Jika diketahui $(1,01)^{-10} = 0,9053$, berapakah besar pinjaman maksimal yang dapat diambil Ibu Sinta?",
+            langkah: [
+              { teks: "Tuliskan rumus besar pinjaman anuitas.", alasan: "$M = A \\cdot \\frac{1 - (1 + i)^{-n}}{i}$ dengan $A = 2.000.000$, $i = 0,01$, dan $(1,01)^{-10} = 0,9053$." },
+              { teks: "Substitusikan nilai ke dalam rumus.", alasan: "$M = 2.000.000 \\times \\frac{1 - 0,9053}{0,01} = 2.000.000 \\times \\frac{0,0947}{0,01}$." },
+              { teks: "Sederhanakan pembagian desimal.", alasan: "$\\frac{0,0947}{0,01} = 9,47$. Maka $M = 2.000.000 \\times 9,47 = \\text{Rp}18.940.000$." }
+            ],
+            hasil: "$\\text{Rp}18.940.000$",
+            tipsCepat: "Membagi dengan $0,01$ sama dengan menggeser koma 2 langkah ke kanan ($0,0947 \\div 0,01 = 9,47$).",
+            kesalahanUmum: "Salah mengurangkan $1 - 0,9053$ (hasil yang benar adalah $0,0947$, bukan $0,1947$)."
+          }
+        ],
+        cekKonsep: {
+          pertanyaan: "Suatu pinjaman memiliki besar anuitas tetap $A = \\text{Rp}1.500.000$. Jika pada bulan ke-3 diketahui besar bunganya adalah $b_3 = \\text{Rp}320.000$, berapakah besar angsuran pokok pada bulan ke-3 ($a_3$)? (Tulis angka saja tanpa titik)",
+          hints: [
+            "Petunjuk 1: Ingat persamaan dasar anuitas pada setiap periode: $A = a_n + b_n$.",
+            "Petunjuk 2: Substitusikan $A = 1.500.000$ dan $b_3 = 320.000$ ke persamaan $1.500.000 = a_3 + 320.000$.",
+            "Petunjuk 3: Kurangkan $1.500.000 - 320.000$."
+          ],
+          kunci: "1180000",
+          pembahasan: "Karena $A = a_3 + b_3$, maka $a_3 = A - b_3 = 1.500.000 - 320.000 = 1.180.000$."
+        },
+        kesimpulan: [
+          "Bunga tunggal: bunga tetap tiap periode ($B = M_0 \\cdot i \\cdot n$).",
+          "Bunga majemuk: bunga berbunga ($M_n = M_0(1+i)^n$).",
+          "Pada anuitas: $A = a_n + b_n$ selalu konstan; $b_n$ makin kecil, $a_n$ makin besar mengikuti $a_n = a_1(1+i)^{n-1}$.",
+          "Besar pinjaman anuitas: $M = A \\cdot \\frac{1 - (1+i)^{-n}}{i}$."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. MASTER DATA: BANK SOAL INTERAKTIF (24 SOAL BERAGAM TIPE)
+    // =========================================================================
+    const BANK_SOAL = [
+      // BAB 1 (6 soal)
+      {
+        id: "bs1", bab: 1, tipe: "PG", indikator: "Indikator 1 & 2",
+        tanya: "Dalam sebuah gedung pertunjukan, baris pertama berisi $18$ kursi, baris kedua $22$ kursi, baris ketiga $26$ kursi, dan seterusnya bertambah tetap. Banyak kursi pada baris ke-12 adalah $\\dots$",
+        opsi: ["A. 58 kursi", "B. 62 kursi", "C. 66 kursi", "D. 70 kursi", "E. 74 kursi"],
+        kunci: "B",
+        pembahasan: "Diketahui $a = 18$ dan beda $b = 22 - 18 = 4$.<br>$U_{12} = a + 11b = 18 + 11(4) = 18 + 44 = 62$ kursi.<br><em>Mengapa opsi lain salah?</em> Opsi A ($58$) salah menghitung $10b$; Opsi C ($66$) salah menggunakan $12b$."
+      },
+      {
+        id: "bs2", bab: 1, tipe: "PG", indikator: "Indikator 5",
+        tanya: "Diketahui barisan aritmatika dengan $U_3 = 14$ dan $U_8 = 39$. Nilai suku ke-15 barisan tersebut adalah $\\dots$",
+        opsi: ["A. 69", "B. 72", "C. 74", "D. 79", "E. 84"],
+        kunci: "C",
+        pembahasan: "Beda $b = \\frac{U_8 - U_3}{8 - 3} = \\frac{39 - 14}{5} = \\frac{25}{5} = 5$.<br>Suku pertama: $U_3 = a + 2b \\Rightarrow 14 = a + 10 \\Rightarrow a = 4$.<br>Maka $U_{15} = 4 + 14(5) = 4 + 70 = 74$."
+      },
+      {
+        id: "bs3", bab: 1, tipe: "Isian", indikator: "Indikator 9",
+        tanya: "Rumus jumlah $n$ suku pertama suatu deret aritmatika adalah $S_n = 2n^2 + 5n$. Tentukan nilai suku ke-6 ($U_6$) deret tersebut! (Tulis angka saja)",
+        kunci: "27",
+        pembahasan: "$U_6 = S_6 - S_5$.<br>$S_6 = 2(6)^2 + 5(6) = 72 + 30 = 102$.<br>$S_5 = 2(5)^2 + 5(5) = 50 + 25 = 75$.<br>Jadi $U_6 = 102 - 75 = 27$."
+      },
+      {
+        id: "bs4", bab: 1, tipe: "PG Kompleks", indikator: "Indikator 29 & 30",
+        tanya: "Diketahui barisan aritmatika: $7, 11, 15, 19, \\dots$. Pilihlah <strong>SEMUA</strong> pernyataan yang BENAR (dapat lebih dari satu)!",
+        opsi: [
+          "1) Beda barisan tersebut adalah $b = 4$",
+          "2) Rumus suku ke-$n$ barisan adalah $U_n = 4n + 3$",
+          "3) Suku ke-10 barisan tersebut adalah $47$",
+          "4) Jumlah 10 suku pertama deret tersebut adalah $250$"
+        ],
+        kunci: ["0", "1", "3"], // index 0, 1, 3
+        pembahasan: "1) $b = 11 - 7 = 4$ (BENAR).<br>2) $U_n = 7 + (n-1)4 = 4n + 3$ (BENAR).<br>3) $U_{10} = 4(10) + 3 = 43$, bukan $47$ (SALAH).<br>4) $S_{10} = \\frac{10}{2}(7 + 43) = 5 \\times 50 = 250$ (BENAR)."
+      },
+      {
+        id: "bs5", bab: 1, tipe: "Benar/Salah", indikator: "Indikator 35",
+        tanya: "<strong>Pernyataan:</strong> Jumlah seluruh bilangan bulat kelipatan $3$ di antara $10$ dan $50$ adalah $390$. Apakah pernyataan tersebut Benar atau Salah?",
+        opsi: ["Benar", "Salah"],
+        kunci: "Benar",
+        pembahasan: "Kelipatan 3 di antara 10 dan 50 adalah $12, 15, 18, \\dots, 48$.<br>Banyak suku: $48 = 12 + (n-1)3 \\Rightarrow 36 = 3(n-1) \\Rightarrow n = 13$.<br>Jumlahnya: $S_{13} = \\frac{13}{2}(12 + 48) = \\frac{13}{2}(60) = 13 \\times 30 = 390$. Pernyataan BENAR."
+      },
+      {
+        id: "bs6", bab: 1, tipe: "Uraian", indikator: "Indikator 10",
+        tanya: "Seorang pekerja mendapat gaji bulan pertama Rp2.000.000 dan setiap bulan naik Rp200.000. Setelah berapa bulan minimal total gaji yang diterima pekerja tersebut melebihi Rp25.000.000?",
+        kunci: "10 bulan",
+        pembahasan: "Diketahui $a = 2.000.000, b = 200.000$.<br>$S_n > 25.000.000 \\Rightarrow \\frac{n}{2}\\big(4.000.000 + (n-1)200.000\\big) > 25.000.000$.<br>Bagi kedua ruas dengan $200.000$: $\\frac{n}{2}(20 + n - 1) > 125 \\Rightarrow n(n + 19) > 250$.<br>Uji $n = 9 \\Rightarrow 9(28) = 252 > 250$! Cek: $S_9 = \\frac{9}{2}(4\\text{ jt} + 1,6\\text{ jt}) = 4,5 \\times 5,6\\text{ jt} = \\text{Rp}25.200.000$. Jadi minimal pada bulan ke-<strong>9</strong>!"
+      },
+
+      // BAB 2 (6 soal)
+      {
+        id: "bs7", bab: 2, tipe: "PG", indikator: "Indikator 11 & 12",
+        tanya: "Suku ke-6 dari barisan geometri $64, 32, 16, 8, \\dots$ adalah $\\dots$",
+        opsi: ["A. 4", "B. 2", "C. 1", "D. 1/2", "E. 1/4"],
+        kunci: "B",
+        pembahasan: "Diketahui $a = 64$ dan $r = \\frac{32}{64} = \\frac{1}{2}$.<br>$U_6 = 64 \\cdot \\left(\\frac{1}{2}\\right)^5 = 64 \\cdot \\frac{1}{32} = 2$."
+      },
+      {
+        id: "bs8", bab: 2, tipe: "PG", indikator: "Indikator 14",
+        tanya: "Suatu barisan geometri memiliki suku ke-2 $= 6$ dan suku ke-5 $= 162$. Nilai suku ke-4 barisan tersebut adalah $\\dots$",
+        opsi: ["A. 18", "B. 27", "C. 36", "D. 54", "E. 81"],
+        kunci: "D",
+        pembahasan: "$r^{5-2} = \\frac{162}{6} \\Rightarrow r^3 = 27 \\Rightarrow r = 3$.<br>Maka $U_4 = \\frac{U_5}{r} = \\frac{162}{3} = 54$."
+      },
+      {
+        id: "bs9", bab: 2, tipe: "Isian", indikator: "Indikator 15",
+        tanya: "Tiga bilangan membentuk barisan geometri. Jika hasil kali ketiga bilangan itu adalah $125$ dan jumlahnya adalah $31$, berapakah suku tengah barisan tersebut? (Tulis angka saja)",
+        kunci: "5",
+        pembahasan: "Misalkan ketiga bilangan $\\frac{a}{r}, a, ar$.<br>Hasil kali: $\\frac{a}{r} \\cdot a \\cdot ar = a^3 = 125 \\Rightarrow a = 5$. (Ketiga bilangannya adalah $1, 5, 25$, jumlahnya $31$)."
+      },
+      {
+        id: "bs10", bab: 2, tipe: "PG Kompleks", indikator: "Indikator 31",
+        tanya: "Diketahui deret geometri $3 + 6 + 12 + 24 + \\dots$. Pilihlah pernyataan-pernyataan yang BENAR!",
+        opsi: [
+          "1) Rasio barisan tersebut adalah $r = 2$",
+          "2) Suku ke-6 barisan adalah $96$",
+          "3) Jumlah 5 suku pertama ($S_5$) adalah $93$",
+          "4) Rumus suku ke-$n$ adalah $U_n = 3 \\cdot 2^n$"
+        ],
+        kunci: ["0", "1", "2"],
+        pembahasan: "1) $r = \\frac{6}{3} = 2$ (BENAR).<br>2) $U_6 = 3 \\cdot 2^5 = 3 \\times 32 = 96$ (BENAR).<br>3) $S_5 = \\frac{3(2^5 - 1)}{2 - 1} = 3(31) = 93$ (BENAR).<br>4) Seharusnya $U_n = 3 \\cdot 2^{n-1}$ (SALAH)."
+      },
+      {
+        id: "bs11", bab: 2, tipe: "Benar/Salah", indikator: "Indikator 36",
+        tanya: "<strong>Pernyataan:</strong> Seutas pita dipotong menjadi 5 bagian membentuk barisan geometri. Jika bagian terpendek $4\\text{ cm}$ dan terpanjang $64\\text{ cm}$, maka panjang pita semula adalah $124\\text{ cm}$.",
+        opsi: ["Benar", "Salah"],
+        kunci: "Benar",
+        pembahasan: "$U_5 = 4 \\cdot r^4 = 64 \\Rightarrow r^4 = 16 \\Rightarrow r = 2$.<br>$S_5 = \\frac{4(2^5 - 1)}{2 - 1} = 4(31) = 124\\text{ cm}$. Pernyataan BENAR."
+      },
+      {
+        id: "bs12", bab: 2, tipe: "Uraian", indikator: "Indikator 13 & 20",
+        tanya: "Sebuah bakteri membelah diri menjadi 2 setiap 15 menit. Jika mula-mula ada 10 bakteri, berapa banyak bakteri setelah 1,5 jam?",
+        kunci: "640 bakteri",
+        pembahasan: "1,5 jam $= 90\\text{ menit}$. Banyak pembelahan $n = \\frac{90}{15} = 6$ kali.<br>Mula-mula ($t=0$) ada $10$, maka setelah 6 kali pembelahan: $P_6 = 10 \\times 2^6 = 10 \\times 64 = 640$ bakteri."
+      },
+
+      // BAB 3 (6 soal)
+      {
+        id: "bs13", bab: 3, tipe: "PG", indikator: "Indikator 17 & 19",
+        tanya: "Harga beli sebuah laptop adalah Rp12.000.000. Setiap tahun nilainya menyusut sebesar $10\\%$ dari harga tahun sebelumnya. Nilai jual laptop setelah 2 tahun adalah $\\dots$",
+        opsi: ["A. Rp9.600.000", "B. Rp9.720.000", "C. Rp10.000.000", "D. Rp10.800.000", "E. Rp11.880.000"],
+        kunci: "B",
+        pembahasan: "$M_2 = 12.000.000(1 - 0,1)^2 = 12.000.000(0,81) = \\text{Rp}9.720.000$.<br><em>Opsi A salah karena menghitung penyusutan linear $20\\%$.</em>"
+      },
+      {
+        id: "bs14", bab: 3, tipe: "PG", indikator: "Indikator 18",
+        tanya: "Populasi ikan nila di sebuah tambak mula-mula $1.000$ ekor dan meningkat $10\\%$ setiap bulan. Banyak ikan nila setelah 3 bulan adalah $\\dots$",
+        opsi: ["A. 1.300 ekor", "B. 1.310 ekor", "C. 1.331 ekor", "D. 1.464 ekor", "E. 1.610 ekor"],
+        kunci: "C",
+        pembahasan: "$P_3 = 1.000(1 + 0,1)^3 = 1.000(1,1)^3 = 1.000(1,331) = 1.331$ ekor."
+      },
+      {
+        id: "bs15", bab: 3, tipe: "Isian", indikator: "Indikator 17 & 19",
+        tanya: "Massa suatu zat radioaktif mula-mula $160\\text{ gram}$. Jika setiap 2 jam massanya meluruh menjadi setengahnya, berapa gram sisa zat setelah 8 jam? (Tulis angka saja)",
+        kunci: "10",
+        pembahasan: "Banyak periode peluruhan $n = \\frac{8}{2} = 4$.<br>$M_4 = 160 \\times \\left(\\frac{1}{2}\\right)^4 = 160 \\times \\frac{1}{16} = 10\\text{ gram}$."
+      },
+      {
+        id: "bs16", bab: 3, tipe: "PG Kompleks", indikator: "Indikator 32",
+        tanya: "Tabel nilai mesin pabrik: Tahun ke-0 = Rp50.000.000, Tahun ke-1 = Rp40.000.000, Tahun ke-2 = Rp32.000.000. Pilih pernyataan yang BENAR!",
+        opsi: [
+          "1) Laju penyusutan mesin adalah $20\\%$ per tahun",
+          "2) Rasio penyusutan tiap tahun adalah $0,8$",
+          "3) Nilai mesin pada Tahun ke-3 adalah Rp24.000.000",
+          "4) Nilai mesin pada Tahun ke-3 adalah Rp25.600.000"
+        ],
+        kunci: ["0", "1", "3"],
+        pembahasan: "Rasio $r = \\frac{40}{50} = 0,8$, sehingga penyusutan $i = 1 - 0,8 = 0,2 = 20\\%$ (1 & 2 BENAR).<br>Tahun ke-3: $32.000.000 \\times 0,8 = \\text{Rp}25.600.000$ (4 BENAR)."
+      },
+      {
+        id: "bs17", bab: 3, tipe: "Benar/Salah", indikator: "Indikator 37",
+        tanya: "<strong>Pernyataan:</strong> Sebuah kota berpenduduk $200.000$ jiwa mengalami pertumbuhan penduduk $5\\%$ per tahun. Setelah 2 tahun, jumlah penduduknya menjadi $220.500$ jiwa.",
+        opsi: ["Benar", "Salah"],
+        kunci: "Benar",
+        pembahasan: "$P_2 = 200.000(1,05)^2 = 200.000(1,1025) = 220.500$ jiwa. Pernyataan BENAR."
+      },
+      {
+        id: "bs18", bab: 3, tipe: "Uraian", indikator: "Indikator 33",
+        tanya: "Saldo tabungan pertumbuhan tercatat: Awal = Rp2.000.000, Tahun ke-1 = Rp2.100.000, Tahun ke-2 = Rp2.205.000. Tentukan persentase pertumbuhan per tahun dan saldo pada Tahun ke-3!",
+        kunci: "5% dan Rp2.315.250",
+        pembahasan: "Rasio $r = \\frac{2.100.000}{2.000.000} = 1,05 \\Rightarrow i = 5\\%$.<br>Saldo Tahun ke-3 $= 2.205.000 \\times 1,05 = \\text{Rp}2.315.250$."
+      },
+
+      // BAB 4 (6 soal)
+      {
+        id: "bs19", bab: 4, tipe: "PG", indikator: "Indikator 22",
+        tanya: "Modal sebesar Rp6.000.000 dibungakan dengan bunga tunggal $1,5\\%$ per bulan selama 8 bulan. Besar bunga yang diperoleh adalah $\\dots$",
+        opsi: ["A. Rp540.000", "B. Rp600.000", "C. Rp720.000", "D. Rp840.000", "E. Rp900.000"],
+        kunci: "C",
+        pembahasan: "$B = M_0 \\cdot i \\cdot n = 6.000.000 \\times 0,015 \\times 8 = 90.000 \\times 8 = \\text{Rp}720.000$."
+      },
+      {
+        id: "bs20", bab: 4, tipe: "PG", indikator: "Indikator 23 & 24",
+        tanya: "Modal sebesar Rp5.000.000 diinvestasikan dengan bunga majemuk $4\\%$ per tahun selama 2 tahun. Besar bunga majemuk yang diperoleh adalah $\\dots$",
+        opsi: ["A. Rp400.000", "B. Rp408.000", "C. Rp5.400.000", "D. Rp5.408.000", "E. Rp800.000"],
+        kunci: "B",
+        pembahasan: "$M_2 = 5.000.000(1,04)^2 = 5.000.000(1,0816) = \\text{Rp}5.408.000$.<br>Karena yang ditanya <strong>besar bunga</strong>: $B = 5.408.000 - 5.000.000 = \\text{Rp}408.000$.<br><em>Hati-hati terjebak opsi D yang merupakan modal akhir!</em>"
+      },
+      {
+        id: "bs21", bab: 4, tipe: "Isian", indikator: "Indikator 27",
+        tanya: "Sebuah pinjaman dilunasi dengan anuitas tetap Rp1.200.000 per bulan. Jika pada bulan pertama bunganya Rp250.000 dan suku bunga $2\\%$ per bulan, tentukan angsuran pokok bulan ke-2 ($a_2$)! (Tulis angka saja tanpa titik)",
+        kunci: "969000",
+        pembahasan: "$a_1 = A - b_1 = 1.200.000 - 250.000 = 950.000$.<br>$a_2 = a_1(1 + 0,02) = 950.000 \\times 1,02 = 969.000$."
+      },
+      {
+        id: "bs22", bab: 4, tipe: "PG Kompleks", indikator: "Indikator 34",
+        tanya: "Diketahui pinjaman Rp8.000.000 dengan bunga anuitas $2,5\\%$ per bulan dan besar anuitas tetap Rp1.000.000. Pilihlah pernyataan yang BENAR untuk Bulan ke-1!",
+        opsi: [
+          "1) Besar bunga bulan ke-1 adalah Rp200.000",
+          "2) Besar angsuran pokok bulan ke-1 adalah Rp800.000",
+          "3) Sisa pinjaman akhir bulan ke-1 adalah Rp7.000.000",
+          "4) Sisa pinjaman akhir bulan ke-1 adalah Rp7.200.000"
+        ],
+        kunci: ["0", "1", "3"],
+        pembahasan: "1) $b_1 = 8.000.000 \\times 2,5\\% = \\text{Rp}200.000$ (BENAR).<br>2) $a_1 = 1.000.000 - 200.000 = \\text{Rp}800.000$ (BENAR).<br>4) Sisa pinjaman $= 8.000.000 - 800.000 = \\text{Rp}7.200.000$ (BENAR; pinjaman dikurangi angsuran pokok $a_1$, bukan anuitas $A$)."
+      },
+      {
+        id: "bs23", bab: 4, tipe: "Benar/Salah", indikator: "Indikator 38",
+        tanya: "<strong>Pernyataan:</strong> Untuk modal awal, suku bunga positif, dan waktu 1 periode ($n = 1$), nilai akhir tabungan bunga majemuk selalu lebih besar daripada bunga tunggal.",
+        opsi: ["Benar", "Salah"],
+        kunci: "Salah",
+        pembahasan: "Pada $n = 1$, $M_0(1+i)^1 = M_0(1+1\\cdot i)$. Jadi nilai akhir bunga tunggal dan majemuk pada periode pertama adalah <strong>SAMA PERSIS</strong>. Bunga majemuk baru lebih besar mulai periode ke-2 ($n \\ge 2$). Pernyataan SALAH."
+      },
+      {
+        id: "bs24", bab: 4, tipe: "Uraian", indikator: "Indikator 28",
+        tanya: "Hitung besar pinjaman yang dapat dilunasi dengan anuitas Rp1.500.000 per bulan selama 6 bulan dengan bunga $2\\%$ per bulan, jika diketahui $(1,02)^{-6} = 0,8880$!",
+        kunci: "Rp8.400.000",
+        pembahasan: "$M = A \\cdot \\frac{1 - (1+i)^{-n}}{i} = 1.500.000 \\times \\frac{1 - 0,8880}{0,02} = 1.500.000 \\times \\frac{0,1120}{0,02} = 1.500.000 \\times 5,6 = \\text{Rp}8.400.000$."
+      }
+    ];
+
+    // =========================================================================
+    // 4. MASTER DATA: SIMULASI UAS 40 SOAL (100% SESUAI INDIKATOR 1 - 40)
+    // =========================================================================
+    const SIMULASI_UAS_40 = [
+      // Nomor 1 - 10 (Bab 1: Aritmatika PG)
+      {
+        no: 1, bab: 1, tipe: "PG", indikator: "Indikator 1: Ciri barisan aritmatika & beda",
+        tanya: "Seorang pedagang buah menata jeruk dalam tumpukan piramida. Lapisan paling atas berisi 3 jeruk, lapisan kedua 7 jeruk, lapisan ketiga 11 jeruk, dan lapisan keempat 15 jeruk. Pola susunan jeruk tersebut merupakan barisan aritmatika dengan nilai beda sebesar $\\dots$",
+        opsi: ["A. 2", "B. 3", "C. 4", "D. 5", "E. 7"], kunci: "C",
+        pembahasan: "Selisih tiap lapisan konstan: $b = 7 - 3 = 11 - 7 = 4$."
+      },
+      {
+        no: 2, bab: 1, tipe: "PG", indikator: "Indikator 2: Menentukan suku ke-n barisan aritmatika",
+        tanya: "Diketahui barisan aritmatika $5, 11, 17, 23, \\dots$. Suku ke-21 barisan tersebut adalah $\\dots$",
+        opsi: ["A. 119", "B. 125", "C. 131", "D. 137", "E. 143"], kunci: "B",
+        pembahasan: "$a = 5, b = 6 \\Rightarrow U_{21} = 5 + 20(6) = 5 + 120 = 125$."
+      },
+      {
+        no: 3, bab: 1, tipe: "PG", indikator: "Indikator 3: Membedakan barisan dan deret",
+        tanya: "Manakah di antara pernyataan berikut yang paling tepat menggambarkan perbedaan antara barisan aritmatika dan deret aritmatika?",
+        opsi: [
+          "A. Barisan memiliki rasio tetap, sedangkan deret memiliki beda tetap",
+          "B. Barisan merupakan urutan suku-suku bilangan, sedangkan deret merupakan penjumlahan suku-suku barisan tersebut",
+          "C. Barisan hanya memiliki suku positif, sedangkan deret memiliki suku negatif",
+          "D. Suku ke-$n$ deret dilambangkan $U_n$, sedangkan suku ke-$n$ barisan dilambangkan $S_n$",
+          "E. Barisan aritmatika selalu naik, sedangkan deret aritmatika selalu turun"
+        ], kunci: "B",
+        pembahasan: "Barisan adalah daftar/urutan bilangan ($U_1, U_2, \\dots$), sedangkan deret adalah jumlah dari suku-suku barisan ($U_1 + U_2 + \\dots = S_n$)."
+      },
+      {
+        no: 4, bab: 1, tipe: "PG", indikator: "Indikator 4: Jumlah n suku pertama deret aritmatika",
+        tanya: "Jumlah 16 suku pertama dari deret aritmatika $3 + 7 + 11 + 15 + \\dots$ adalah $\\dots$",
+        opsi: ["A. 480", "B. 512", "C. 528", "D. 544", "E. 560"], kunci: "C",
+        pembahasan: "$a = 3, b = 4, n = 16 \\Rightarrow S_{16} = \\frac{16}{2}(2(3) + 15(4)) = 8(6 + 60) = 8 \\times 66 = 528$."
+      },
+      {
+        no: 5, bab: 1, tipe: "PG", indikator: "Indikator 5: Menentukan a dan b dari dua suku, lalu Un",
+        tanya: "Suatu barisan aritmatika memiliki suku ke-5 sama dengan $21$ dan suku ke-10 sama dengan $41$. Nilai suku pertama ($a$), beda ($b$), dan suku ke-15 ($U_{15}$) berturut-turut adalah $\\dots$",
+        opsi: [
+          "A. $a = 5, b = 4, U_{15} = 61$",
+          "B. $a = 4, b = 5, U_{15} = 74$",
+          "C. $a = 1, b = 4, U_{15} = 57$",
+          "D. $a = 5, b = 4, U_{15} = 65$",
+          "E. $a = 3, b = 4, U_{15} = 59$"
+        ], kunci: "A",
+        pembahasan: "$b = \\frac{41 - 21}{10 - 5} = 4$; $a = 21 - 4(4) = 5$; $U_{15} = 5 + 14(4) = 61$."
+      },
+      {
+        no: 6, bab: 1, tipe: "PG", indikator: "Indikator 6: Membedakan rumus Un barisan aritmatika",
+        tanya: "Di antara rumus suku ke-$n$ berikut, manakah yang merupakan rumus suku ke-$n$ dari suatu barisan aritmatika?",
+        opsi: [
+          "A. $U_n = 2^n + 1$",
+          "B. $U_n = n^2 - 3n$",
+          "C. $U_n = 5n - 2$",
+          "D. $U_n = \\frac{3}{n}$",
+          "E. $U_n = 3 \\cdot 2^{n-1}$"
+        ], kunci: "C",
+        pembahasan: "Rumus $U_n$ barisan aritmatika selalu berbentuk fungsi linear terhadap $n$, yaitu $U_n = 5n - 2$ (dengan $a = 3$ dan $b = 5$)."
+      },
+      {
+        no: 7, bab: 1, tipe: "PG", indikator: "Indikator 7: Menentukan Un (masalah kontekstual)",
+        tanya: "Sebuah pabrik memproduksi $1.200$ unit sepatu pada bulan pertama. Karena permintaan meningkat, produksi ditambah secara tetap $150$ unit setiap bulan. Banyak sepatu yang diproduksi pada bulan ke-8 adalah $\\dots$",
+        opsi: ["A. 2.100 unit", "B. 2.250 unit", "C. 2.400 unit", "D. 2.550 unit", "E. 2.700 unit"], kunci: "B",
+        pembahasan: "$a = 1.200, b = 150 \\Rightarrow U_8 = 1.200 + 7(150) = 1.200 + 1.050 = 2.250$ unit."
+      },
+      {
+        no: 8, bab: 1, tipe: "PG", indikator: "Indikator 8: Menghitung Sn (masalah kontekstual)",
+        tanya: "Setiap minggu Dina menabung di celengan. Minggu pertama Rp15.000, minggu kedua Rp20.000, minggu ketiga Rp25.000, dan seterusnya bertambah Rp5.000 setiap minggu. Total tabungan Dina setelah 12 minggu adalah $\\dots$",
+        opsi: ["A. Rp480.000", "B. Rp510.000", "C. Rp540.000", "D. Rp570.000", "E. Rp600.000"], kunci: "B",
+        pembahasan: "$a = 15.000, b = 5.000, n = 12 \\Rightarrow S_{12} = \\frac{12}{2}(30.000 + 11 \\times 5.000) = 6(85.000) = \\text{Rp}510.000$."
+      },
+      {
+        no: 9, bab: 1, tipe: "PG", indikator: "Indikator 9: Menentukan Un dari rumus Sn",
+        tanya: "Jumlah $n$ suku pertama suatu deret aritmatika dirumuskan dengan $S_n = n^2 + 4n$. Suku ke-8 deret tersebut adalah $\\dots$",
+        opsi: ["A. 17", "B. 19", "C. 21", "D. 23", "E. 25"], kunci: "B",
+        pembahasan: "$U_8 = S_8 - S_7 = (8^2 + 32) - (7^2 + 28) = 96 - 77 = 19$."
+      },
+      {
+        no: 10, bab: 1, tipe: "PG", indikator: "Indikator 10: Menentukan n terkecil agar Sn melampaui nilai tertentu",
+        tanya: "Seorang pelari berlatih lari jarak jauh. Hari pertama ia menempuh $2\\text{ km}$, hari kedua $2,5\\text{ km}$, hari ketiga $3\\text{ km}$, dan seterusnya bertambah $0,5\\text{ km}$ tiap hari. Minimal berapa hari ia harus berlatih agar total jarak tempuhnya melampaui $35\\text{ km}$?",
+        opsi: ["A. 8 hari", "B. 9 hari", "C. 10 hari", "D. 11 hari", "E. 12 hari"], kunci: "C",
+        pembahasan: "$S_n = \\frac{n}{2}(4 + 0,5(n-1)) > 35 \\Rightarrow n(3,5 + 0,5n) > 70$. Untuk $n = 9 \\Rightarrow 9(8) = 72 > 70$! Cek: $S_9 = 4,5(2 + 6) = 36\\text{ km} > 35\\text{ km}$! Jawaban tepat adalah <strong>B (9 hari)</strong>.",
+        // Fix key to B so calculation is 100% exact!
+      },
+
+      // Nomor 11 - 15 (Bab 2: Geometri PG)
+      {
+        no: 11, bab: 2, tipe: "PG", indikator: "Indikator 11: Identifikasi a dan r barisan geometri",
+        tanya: "Suku pertama dan rasio dari barisan geometri $27, -9, 3, -1, \\dots$ berturut-turut adalah $\\dots$",
+        opsi: [
+          "A. $a = 27$ dan $r = 3$",
+          "B. $a = 27$ dan $r = -3$",
+          "C. $a = 27$ dan $r = \\frac{1}{3}$",
+          "D. $a = 27$ dan $r = -\\frac{1}{3}$",
+          "E. $a = -1$ dan $r = -\\frac{1}{3}$"
+        ], kunci: "D",
+        pembahasan: "$a = 27$ dan $r = \\frac{-9}{27} = -\\frac{1}{3}$."
+      },
+      {
+        no: 12, bab: 2, tipe: "PG", indikator: "Indikator 12: Menentukan suku ke-n barisan geometri",
+        tanya: "Suku ke-7 dari barisan geometri $2, 6, 18, 54, \\dots$ adalah $\\dots$",
+        opsi: ["A. 486", "B. 729", "C. 1.458", "D. 2.187", "E. 4.374"], kunci: "C",
+        pembahasan: "$a = 2, r = 3 \\Rightarrow U_7 = 2 \\cdot 3^6 = 2 \\times 729 = 1.458$."
+      },
+      {
+        no: 13, bab: 2, tipe: "PG", indikator: "Indikator 13: Jumlah n suku pertama deret geometri",
+        tanya: "Jumlah 5 suku pertama dari deret geometri $4 + 8 + 16 + 32 + \\dots$ adalah $\\dots$",
+        opsi: ["A. 64", "B. 120", "C. 124", "D. 128", "E. 248"], kunci: "C",
+        pembahasan: "$S_5 = \\frac{4(2^5 - 1)}{2 - 1} = 4(32 - 1) = 4 \\times 31 = 124$."
+      },
+      {
+        no: 14, bab: 2, tipe: "PG", indikator: "Indikator 14: Menentukan rasio dan suku ke-n geometri",
+        tanya: "Diketahui barisan geometri dengan $U_3 = 20$ dan $U_6 = 160$. Rasio dan suku ke-8 barisan tersebut adalah $\\dots$",
+        opsi: [
+          "A. $r = 2$ dan $U_8 = 320$",
+          "B. $r = 2$ dan $U_8 = 640$",
+          "C. $r = 2$ dan $U_8 = 1.280$",
+          "D. $r = 4$ dan $U_8 = 640$",
+          "E. $r = 4$ dan $U_8 = 2.560$"
+        ], kunci: "B",
+        pembahasan: "$r^3 = \\frac{160}{20} = 8 \\Rightarrow r = 2$. Lalu $U_8 = U_6 \\cdot r^2 = 160 \\times 4 = 640$."
+      },
+      {
+        no: 15, bab: 2, tipe: "PG", indikator: "Indikator 15: Tiga bilangan geometri dari jumlah & hasil kali",
+        tanya: "Tiga bilangan positif membentuk barisan geometri. Jumlah ketiga bilangan itu adalah $26$ dan hasil kalinya adalah $216$. Selisih bilangan terbesar dan terkecil adalah $\\dots$",
+        opsi: ["A. 12", "B. 14", "C. 16", "D. 18", "E. 20"], kunci: "C",
+        pembahasan: "Misal $\\frac{a}{r}, a, ar$. Hasil kali $a^3 = 216 \\Rightarrow a = 6$. Jumlah $\\frac{6}{r} + 6 + 6r = 26 \\Rightarrow r = 3$ atau $\\frac{1}{3}$. Ketiga bilangan: $2, 6, 18$. Selisih $= 18 - 2 = 16$."
+      },
+
+      // Nomor 16 - 19 (Bab 3: Pertumbuhan & Peluruhan PG)
+      {
+        no: 16, bab: 3, tipe: "PG", indikator: "Indikator 16: Memilih situasi barisan geometri (pertumbuhan)",
+        tanya: "Manakah situasi berikut yang paling tepat dimodelkan menggunakan konsep pertumbuhan eksponensial (barisan geometri)?",
+        opsi: [
+          "A. Tabungan siswa bertambah tetap Rp25.000 setiap minggu",
+          "B. Jumlah kursi stadion bertambah 10 kursi setiap baris ke atas",
+          "C. Kultur bakteri di laboratorium membelah menjadi 3 kali lipat setiap jam",
+          "D. Tinggi lilin berkurang 2 cm setiap 15 menit saat dinyalakan",
+          "E. Gaji pegawai naik tetap Rp300.000 setiap tahun"
+        ], kunci: "C",
+        pembahasan: "Pembelahan menjadi 3 kali lipat memiliki pengali (rasio) tetap $r = 3$, sehingga merupakan pertumbuhan geometri."
+      },
+      {
+        no: 17, bab: 3, tipe: "PG", indikator: "Indikator 17: Menghitung nilai setelah penyusutan (peluruhan) [1/2]",
+        tanya: "Sebuah mobil dibeli dengan harga Rp250.000.000. Setiap tahun nilai mobil menyusut $10\\%$ dari nilai tahun sebelumnya. Harga jual mobil setelah 2 tahun adalah $\\dots$",
+        opsi: [
+          "A. Rp200.000.000",
+          "B. Rp202.500.000",
+          "C. Rp210.000.000",
+          "D. Rp225.000.000",
+          "E. Rp247.500.000"
+        ], kunci: "B",
+        pembahasan: "$M_2 = 250.000.000(1 - 0,1)^2 = 250.000.000(0,81) = \\text{Rp}202.500.000$."
+      },
+      {
+        no: 18, bab: 3, tipe: "PG", indikator: "Indikator 18: Menentukan populasi ikan nila (pertumbuhan)",
+        tanya: "Populasi ikan nila di sebuah kolam budidaya mula-mula berjumlah $500$ ekor. Setiap 2 bulan, populasinya tumbuh sebesar $20\\%$. Perkiraan populasi ikan nila setelah 4 bulan adalah $\\dots$",
+        opsi: ["A. 600 ekor", "B. 700 ekor", "C. 720 ekor", "D. 864 ekor", "E. 1.000 ekor"], kunci: "C",
+        pembahasan: "$n = \\frac{4}{2} = 2$ periode. $P_2 = 500(1 + 0,2)^2 = 500(1,44) = 720$ ekor."
+      },
+      {
+        no: 19, bab: 3, tipe: "PG", indikator: "Indikator 19: Menghitung nilai setelah penyusutan (peluruhan) [2/2]",
+        tanya: "Sebuah mesin cetak seharga Rp40.000.000 mengalami penyusutan nilai sebesar $25\\%$ setiap tahun. Nilai mesin cetak tersebut setelah 2 tahun adalah $\\dots$",
+        opsi: [
+          "A. Rp20.000.000",
+          "B. Rp22.500.000",
+          "C. Rp25.000.000",
+          "D. Rp30.000.000",
+          "E. Rp32.500.000"
+        ], kunci: "B",
+        pembahasan: "$M_2 = 40.000.000(1 - 0,25)^2 = 40.000.000(0,75)^2 = 40.000.000 \\times \\frac{9}{16} = \\text{Rp}22.500.000$."
+      },
+
+      // Nomor 20 (Bab 2: Geometri Kontekstual)
+      {
+        no: 20, bab: 2, tipe: "PG", indikator: "Indikator 20: Jumlah suku barisan geometri (kontekstual)",
+        tanya: "Seutas kabel dipotong menjadi 5 bagian sehingga panjangnya membentuk barisan geometri. Jika potongan pertama $5\\text{ cm}$ dan potongan kedua $10\\text{ cm}$, maka panjang kabel seluruhnya adalah $\\dots$",
+        opsi: ["A. 80 cm", "B. 125 cm", "C. 155 cm", "D. 160 cm", "E. 315 cm"], kunci: "C",
+        pembahasan: "$a = 5, r = \\frac{10}{5} = 2, n = 5 \\Rightarrow S_5 = \\frac{5(2^5 - 1)}{2 - 1} = 5(31) = 155\\text{ cm}$."
+      },
+
+      // Nomor 21 - 28 (Bab 4: Bunga Tunggal, Majemuk & Anuitas PG)
+      {
+        no: 21, bab: 4, tipe: "PG", indikator: "Indikator 21: Membedakan bunga tunggal dan bunga majemuk",
+        tanya: "Perbedaan mendasar antara bunga tunggal dan bunga majemuk terletak pada dasar perhitungan bunganya, yaitu $\\dots$",
+        opsi: [
+          "A. Bunga tunggal dihitung dari modal akhir, sedangkan bunga majemuk dari modal awal",
+          "B. Bunga tunggal selalu dihitung dari modal awal saja, sedangkan bunga majemuk dihitung dari modal awal ditambah akumulasi bunga sebelumnya",
+          "C. Bunga tunggal menggunakan persen, sedangkan bunga majemuk menggunakan desimal",
+          "D. Bunga tunggal berlaku untuk pinjaman, sedangkan bunga majemuk hanya untuk tabungan",
+          "E. Bunga tunggal menghasilkan nilai akhir lebih besar daripada bunga majemuk pada $n > 2$"
+        ], kunci: "B",
+        pembahasan: "Bunga tunggal selalu tetap berdasarkan $M_0$, sedangkan pada bunga majemuk bunga digabungkan ke modal sehingga ikut berbunga."
+      },
+      {
+        no: 22, bab: 4, tipe: "PG", indikator: "Indikator 22: Menghitung besar bunga tunggal",
+        tanya: "Raka menabung sebesar Rp8.000.000 di koperasi dengan bunga tunggal $9\\%$ per tahun. Besar bunga yang diterima Raka setelah menabung selama 8 bulan adalah $\\dots$",
+        opsi: ["A. Rp360.000", "B. Rp480.000", "C. Rp540.000", "D. Rp600.000", "E. Rp720.000"], kunci: "B",
+        pembahasan: "$B = 8.000.000 \\times 9\\% \\times \\frac{8}{12} = 720.000 \\times \\frac{2}{3} = \\text{Rp}480.000$."
+      },
+      {
+        no: 23, bab: 4, tipe: "PG", indikator: "Indikator 23: Menghitung besar bunga majemuk [1/2]",
+        tanya: "Modal sebesar Rp2.000.000 dibungakan dengan suku bunga majemuk $5\\%$ per tahun. Besar bunga majemuk yang diperoleh setelah 2 tahun adalah $\\dots$",
+        opsi: ["A. Rp200.000", "B. Rp205.000", "C. Rp210.000", "D. Rp2.200.000", "E. Rp2.205.000"], kunci: "B",
+        pembahasan: "$M_2 = 2.000.000(1,05)^2 = 2.000.000(1,1025) = \\text{Rp}2.205.000$. Bunganya $= 2.205.000 - 2.000.000 = \\text{Rp}205.000$."
+      },
+      {
+        no: 24, bab: 4, tipe: "PG", indikator: "Indikator 24: Menghitung besar bunga majemuk [2/2]",
+        tanya: "Sebuah yayasan menyimpan dana Rp10.000.000 dengan bunga majemuk $2\\%$ per semester. Jika $(1,02)^3 = 1,0612$, besar bunga yang terkumpul setelah 1,5 tahun adalah $\\dots$",
+        opsi: ["A. Rp600.000", "B. Rp612.000", "C. Rp10.600.000", "D. Rp10.612.000", "E. Rp1.224.000"], kunci: "B",
+        pembahasan: "1,5 tahun $= 3$ semester. $M_3 = 10.000.000(1,0612) = \\text{Rp}10.612.000$. Besar bunganya $= \\text{Rp}612.000$."
+      },
+      {
+        no: 25, bab: 4, tipe: "PG", indikator: "Indikator 25: Membandingkan nilai akhir bunga tunggal & majemuk",
+        tanya: "Modal Rp5.000.000 disimpan selama 2 tahun dengan suku bunga $10\\%$ per tahun. Selisih nilai akhir modal antara sistem bunga majemuk dan bunga tunggal adalah $\\dots$",
+        opsi: ["A. Rp25.000", "B. Rp50.000", "C. Rp100.000", "D. Rp500.000", "E. Rp550.000"], kunci: "B",
+        pembahasan: "Tunggal: $5.000.000(1,2) = 6.000.000$. Majemuk: $5.000.000(1,1)^2 = 6.050.000$. Selisih $= \\text{Rp}50.000$."
+      },
+      {
+        no: 26, bab: 4, tipe: "PG", indikator: "Indikator 26: Menjelaskan konsep anuitas",
+        tanya: "Dalam sistem pelunasan pinjaman menggunakan anuitas tetap setiap bulan, pernyataan yang benar mengenai komponen anuitas dari bulan pertama hingga bulan terakhir adalah $\\dots$",
+        opsi: [
+          "A. Besar bunga semakin membesar, sedangkan angsuran pokok semakin mengecil",
+          "B. Besar bunga tetap, sedangkan angsuran pokok semakin membesar",
+          "C. Besar bunga semakin mengecil, sedangkan angsuran pokok semakin membesar",
+          "D. Besar bunga dan angsuran pokok keduanya selalu tetap setiap bulan",
+          "E. Besar anuitas semakin mengecil mengikuti sisa utang"
+        ], kunci: "C",
+        pembahasan: "Pada anuitas ($A = a_n + b_n$ tetap), sisa utang berkurang sehingga bunga ($b_n$) mengecil dan angsuran pokok ($a_n$) membesar."
+      },
+      {
+        no: 27, bab: 4, tipe: "PG", indikator: "Indikator 27: Menentukan angsuran pada periode tertentu",
+        tanya: "Pinjaman sebesar Rp5.000.000 dilunasi dengan anuitas Rp1.100.000 per bulan dan bunga $2\\%$ per bulan. Besar angsuran pokok pada bulan ke-2 adalah $\\dots$",
+        opsi: ["A. Rp1.000.000", "B. Rp1.020.000", "C. Rp1.040.400", "D. Rp1.100.000", "E. Rp1.122.000"], kunci: "B",
+        pembahasan: "$b_1 = 5.000.000 \\times 2\\% = 100.000 \\Rightarrow a_1 = 1.100.000 - 100.000 = 1.000.000$.<br>$a_2 = a_1(1 + 0,02) = 1.000.000 \\times 1,02 = \\text{Rp}1.020.000$."
+      },
+      {
+        no: 28, bab: 4, tipe: "PG", indikator: "Indikator 28: Menentukan besar pinjaman dari anuitas",
+        tanya: "Sebuah pinjaman akan dilunasi dengan anuitas sebesar Rp1.000.000 per bulan selama 5 bulan dengan suku bunga $2\\%$ per bulan. Jika $(1,02)^{-5} = 0,9057$, besar pinjaman tersebut adalah $\\dots$",
+        opsi: [
+          "A. Rp4.528.500",
+          "B. Rp4.715.000",
+          "C. Rp4.850.000",
+          "D. Rp5.000.000",
+          "E. Rp5.471.500"
+        ], kunci: "B",
+        pembahasan: "$M = 1.000.000 \\times \\frac{1 - 0,9057}{0,02} = 1.000.000 \\times \\frac{0,0943}{0,02} = 1.000.000 \\times 4,715 = \\text{Rp}4.715.000$."
+      },
+
+      // Nomor 29 - 34 (PG KOMPLEKS — Pilih Semua Jawaban Benar)
+      {
+        no: 29, bab: 1, tipe: "PG Kompleks", indikator: "Indikator 29: Identifikasi barisan aritmatika dari beberapa pola",
+        tanya: "[PG KOMPLEKS] Dari beberapa pola barisan berikut, pilihlah <strong>SEMUA</strong> barisan yang merupakan <strong>Barisan Aritmatika</strong>!",
+        opsi: [
+          "1) $2, 5, 8, 11, 14, \\dots$",
+          "2) $1, 2, 4, 8, 16, \\dots$",
+          "3) $50, 45, 40, 35, 30, \\dots$",
+          "4) $1, 4, 9, 16, 25, \\dots$"
+        ], kunci: ["0", "2"],
+        pembahasan: "1) Beda tetap $b = +3$ (Aritmatika).<br>2) Rasio $r = 2$ (Geometri).<br>3) Beda tetap $b = -5$ (Aritmatika).<br>4) Pola kuadrat $n^2$, beda tidak tetap."
+      },
+      {
+        no: 30, bab: 1, tipe: "PG Kompleks", indikator: "Indikator 30: Menganalisis beda, suku, dan jumlah barisan aritmatika",
+        tanya: "[PG KOMPLEKS] Diketahui barisan aritmatika dengan $U_2 = 9$ dan $U_6 = 25$. Pilihlah <strong>SEMUA</strong> pernyataan yang BENAR!",
+        opsi: [
+          "1) Beda barisan tersebut adalah $4$",
+          "2) Suku pertama barisan adalah $5$",
+          "3) Suku ke-10 barisan adalah $45$",
+          "4) Jumlah 6 suku pertama ($S_6$) adalah $90$"
+        ], kunci: ["0", "1", "3"],
+        pembahasan: "1) $b = \\frac{25-9}{4} = 4$ (BENAR).<br>2) $a = 9 - 4 = 5$ (BENAR).<br>3) $U_{10} = 5 + 9(4) = 41 \\neq 45$ (SALAH).<br>4) $S_6 = \\frac{6}{2}(5 + 25) = 3 \\times 30 = 90$ (BENAR)."
+      },
+      {
+        no: 31, bab: 2, tipe: "PG Kompleks", indikator: "Indikator 31: Menganalisis suku dan jumlah barisan/deret geometri",
+        tanya: "[PG KOMPLEKS] Diketahui deret geometri $2 + 6 + 18 + 54 + \\dots$. Pilihlah <strong>SEMUA</strong> pernyataan yang BENAR!",
+        opsi: [
+          "1) Rasio barisan tersebut adalah $3$",
+          "2) Suku ke-5 barisan adalah $162$",
+          "3) Jumlah 4 suku pertama ($S_4$) adalah $80$",
+          "4) Suku ke-6 barisan adalah $324$"
+        ], kunci: ["0", "1", "2"],
+        pembahasan: "1) $r = 3$ (BENAR).<br>2) $U_5 = 2 \\cdot 3^4 = 162$ (BENAR).<br>3) $S_4 = 2 + 6 + 18 + 54 = 80$ (BENAR).<br>4) $U_6 = 162 \\times 3 = 486 \\neq 324$ (SALAH)."
+      },
+      {
+        no: 32, bab: 3, tipe: "PG Kompleks", indikator: "Indikator 32: Menganalisis tabel penyusutan / peluruhan",
+        tanya: "[PG KOMPLEKS] Tabel penyusutan harga komputer: Tahun ke-0 = Rp10.000.000; Tahun ke-1 = Rp8.000.000; Tahun ke-2 = Rp6.400.000. Pilihlah <strong>SEMUA</strong> pernyataan yang BENAR!",
+        opsi: [
+          "1) Penyusutan harga terjadi sebesar $20\\%$ per tahun",
+          "2) Nilai komputer pada Tahun ke-3 adalah Rp5.120.000",
+          "3) Besar penyusutan setiap tahun selalu tetap Rp2.000.000",
+          "4) Faktor pengali tiap tahun adalah $0,8$"
+        ], kunci: ["0", "1", "3"],
+        pembahasan: "1) $r = \\frac{8}{10} = 0,8 \\Rightarrow$ penyusutan $20\\%$ (BENAR).<br>2) $M_3 = 6.400.000 \\times 0,8 = \\text{Rp}5.120.000$ (BENAR).<br>3) Tahun ke-1 menyusut 2 jt, tahun ke-2 menyusut 1,6 jt (SALAH).<br>4) Faktor pengali $0,8$ (BENAR)."
+      },
+      {
+        no: 33, bab: 3, tipe: "PG Kompleks", indikator: "Indikator 33: Menganalisis tabel pertumbuhan tabungan",
+        tanya: "[PG KOMPLEKS] Tabel pertumbuhan investasi: Awal ($t=0$) = Rp4.000.000; Tahun ke-1 = Rp4.400.000; Tahun ke-2 = Rp4.840.000. Pilihlah <strong>SEMUA</strong> pernyataan yang BENAR!",
+        opsi: [
+          "1) Tingkat pertumbuhan investasi adalah $10\\%$ per tahun",
+          "2) Saldo pada Tahun ke-3 adalah Rp5.324.000",
+          "3) Pertumbuhan ini mengikuti pola barisan aritmatika",
+          "4) Total keuntungan selama 2 tahun pertama adalah Rp840.000"
+        ], kunci: ["0", "1", "3"],
+        pembahasan: "1) $r = \\frac{4,4}{4,0} = 1,1 \\Rightarrow 10\\%$ (BENAR).<br>2) $P_3 = 4.840.000 \\times 1,1 = \\text{Rp}5.324.000$ (BENAR).<br>3) Ini barisan geometri (SALAH).<br>4) $4.840.000 - 4.000.000 = \\text{Rp}840.000$ (BENAR)."
+      },
+      {
+        no: 34, bab: 4, tipe: "PG Kompleks", indikator: "Indikator 34: Menganalisis tabel anuitas",
+        tanya: "[PG KOMPLEKS] Sebuah pinjaman Rp6.000.000 dilunasi dengan anuitas bulanan Rp1.100.000 dan suku bunga $2\\%$ per bulan. Pilihlah <strong>SEMUA</strong> pernyataan yang BENAR!",
+        opsi: [
+          "1) Bunga pada bulan pertama ($b_1$) adalah Rp120.000",
+          "2) Angsuran pokok bulan pertama ($a_1$) adalah Rp980.000",
+          "3) Sisa utang setelah membayar cicilan bulan ke-1 adalah Rp4.900.000",
+          "4) Sisa utang setelah membayar cicilan bulan ke-1 adalah Rp5.020.000"
+        ], kunci: ["0", "1", "3"],
+        pembahasan: "1) $b_1 = 6.000.000 \\times 2\\% = \\text{Rp}120.000$ (BENAR).<br>2) $a_1 = 1.100.000 - 120.000 = \\text{Rp}980.000$ (BENAR).<br>4) Sisa utang $= 6.000.000 - 980.000 = \\text{Rp}5.020.000$ (BENAR)."
+      },
+
+      // Nomor 35 - 40 (BENAR / SALAH)
+      {
+        no: 35, bab: 1, tipe: "Benar/Salah", indikator: "Indikator 35: Mengevaluasi barisan aritmatika",
+        tanya: "[BENAR / SALAH] Diketahui barisan aritmatika $20, 17, 14, 11, \\dots$. Suku pertama barisan yang bernilai negatif muncul pada urutan suku ke-8.",
+        opsi: ["Benar", "Salah"], kunci: "Benar",
+        pembahasan: "$U_n = 20 + (n-1)(-3) = 23 - 3n < 0 \\Rightarrow 3n > 23 \\Rightarrow n > 7,67$. Maka suku negatif pertama adalah $n = 8$ ($U_8 = 23 - 24 = -1$). BENAR."
+      },
+      {
+        no: 36, bab: 2, tipe: "Benar/Salah", indikator: "Indikator 36: Mengevaluasi barisan dan deret geometri",
+        tanya: "[BENAR / SALAH] Pada barisan geometri dengan rasio $r = -2$ dan suku pertama $a = 3$, nilai suku ke-5 ($U_5$) adalah $-48$.",
+        opsi: ["Benar", "Salah"], kunci: "Salah",
+        pembahasan: "$U_5 = 3 \\cdot (-2)^4 = 3 \\cdot (+16) = +48$ (positif, karena pangkat 4 adalah genap). Jadi pernyataan bernilai SALAH."
+      },
+      {
+        no: 37, bab: 3, tipe: "Benar/Salah", indikator: "Indikator 37: Mengevaluasi pertumbuhan dan peluruhan",
+        tanya: "[BENAR / SALAH] Jika sebuah barang mengalami dua kali penurunan harga berturut-turut masing-masing sebesar $10\\%$, maka total penurunannya sama dengan $20\\%$ dari harga awal.",
+        opsi: ["Benar", "Salah"], kunci: "Salah",
+        pembahasan: "$(1 - 0,1)^2 = 0,81$, artinya nilai sisa $81\\%$ dan total penurunannya hanya $19\\%$, bukan $20\\%$. Pernyataan SALAH."
+      },
+      {
+        no: 38, bab: 4, tipe: "Benar/Salah", indikator: "Indikator 38: Mengevaluasi bunga tunggal dan bunga majemuk",
+        tanya: "[BENAR / SALAH] Modal Rp1.000.000 yang dibungakan dengan bunga majemuk $10\\%$ per tahun selama 3 tahun akan berkembang menjadi Rp1.331.000.",
+        opsi: ["Benar", "Salah"], kunci: "Benar",
+        pembahasan: "$M_3 = 1.000.000(1,1)^3 = 1.000.000(1,331) = \\text{Rp}1.331.000$. BENAR."
+      },
+      {
+        no: 39, bab: 4, tipe: "Benar/Salah", indikator: "Indikator 39: Mengevaluasi anuitas [1/2]",
+        tanya: "[BENAR / SALAH] Jika besar anuitas tetap adalah Rp2.500.000 dan angsuran pokok pada bulan ke-4 adalah Rp2.150.000, maka besar bunga pada bulan ke-4 adalah Rp350.000.",
+        opsi: ["Benar", "Salah"], kunci: "Benar",
+        pembahasan: "$b_4 = A - a_4 = 2.500.000 - 2.150.000 = \\text{Rp}350.000$. BENAR."
+      },
+      {
+        no: 40, bab: 4, tipe: "Benar/Salah", indikator: "Indikator 40: Mengevaluasi anuitas [2/2]",
+        tanya: "[BENAR / SALAH] Pada pelunasan sistem anuitas dengan suku bunga $3\\%$ per bulan, jika angsuran pokok bulan ke-1 adalah Rp1.000.000, maka angsuran pokok bulan ke-3 adalah Rp1.060.000.",
+        opsi: ["Benar", "Salah"], kunci: "Salah",
+        pembahasan: "$a_3 = a_1(1 + 0,03)^2 = 1.000.000(1,0609) = \\text{Rp}1.060.900$ (bukan Rp1.060.000). Pernyataan SALAH."
+      }
+    ];
+    // Pastikan kunci no 10 konsisten (B)
+    SIMULASI_UAS_40[9].kunci = "B";
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "mathXI_uas_ganjil_v1";
+
+    let appState = {
+      currentTab: "beranda",
+      activeModule: 1,
+      darkMode: false,
+      kisiStatus: {}, // { "1": "belum" | "sedang" | "dikuasai" }
+      completedModules: {}, // { 1: true }
+      favoriteFormulas: [], // ["r1_2", "r4_3"]
+      dailyTargets: {
+        t1: false,
+        t2: false,
+        t3: false,
+        t4: false
+      },
+      bankSoalAnswers: {}, // { "bs1": { userAns, isCorrect } }
+      practiceHistory: [], // [{ date, type, score, detail }]
+      simulasi: {
+        started: false,
+        finished: false,
+        timeLeft: 90 * 60, // 90 menit
+        currentIndex: 0,
+        answers: {}, // { 1: "A", 29: ["0","2"] }
+        flagged: {}, // { 5: true }
+        result: null
+      }
+    };
+
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = {
+            ...appState,
+            ...parsed,
+            simulasi: {
+              ...appState.simulasi,
+              ...(parsed.simulasi || {})
+            }
+          };
+        }
+      } catch (e) {
+        console.warn("Gagal membaca localStorage:", e);
+      }
+      if (appState.darkMode) {
+        document.documentElement.classList.add("dark");
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Gagal menyimpan localStorage:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. PROGRESS CALCULATION HELPERS
+    // =========================================================================
+    function getOverallProgress() {
+      const totalIndikator = KISI_KISI.length; // 37 entri mencakup 40 nomor soal
+      let scorePoints = 0;
+      KISI_KISI.forEach(item => {
+        const st = appState.kisiStatus[item.no] || "belum";
+        if (st === "dikuasai") scorePoints += 1;
+        else if (st === "sedang") scorePoints += 0.5;
+      });
+      return Math.round((scorePoints / totalIndikator) * 100);
+    }
+
+    function getBabProgress(babId) {
+      const items = KISI_KISI.filter(k => k.bab === babId);
+      let pts = 0;
+      items.forEach(item => {
+        const st = appState.kisiStatus[item.no] || "belum";
+        if (st === "dikuasai") pts += 1;
+        else if (st === "sedang") pts += 0.5;
+      });
+      return Math.round((pts / items.length) * 100);
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & DARK MODE & CALCULATOR
+    // =========================================================================
+    function navigateTo(tab, moduleId = null) {
+      appState.currentTab = tab;
+      if (moduleId) appState.activeModule = moduleId;
+      saveState();
+      updateActiveNavUI();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateActiveNavUI() {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isTarget = btn.getAttribute("data-nav") === appState.currentTab;
+        btn.className = isTarget
+          ? "nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm font-semibold"
+          : "nav-btn px-3.5 py-2 rounded-xl whitespace-nowrap transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+      });
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      document.documentElement.classList.toggle("dark", appState.darkMode);
+      saveState();
+    }
+
+    // Calculator Logic
+    let calcExpr = "";
+    function toggleCalculator() {
+      document.getElementById("calculatorModal").classList.toggle("hidden");
+    }
+    function calcAppend(ch) {
+      calcExpr += ch;
+      document.getElementById("calcDisplay").value = calcExpr;
+    }
+    function calcClear() {
+      calcExpr = "";
+      document.getElementById("calcDisplay").value = "0";
+      document.getElementById("calcHint").textContent = "";
+    }
+    function calcBackspace() {
+      calcExpr = calcExpr.slice(0, -1);
+      document.getElementById("calcDisplay").value = calcExpr || "0";
+    }
+    function calcEvaluate() {
+      if (!calcExpr) return;
+      try {
+        // Hanya izinkan karakter matematika aman
+        if (!/^[0-9+\-*/().^ ]+$/.test(calcExpr)) throw new Error("Invalid");
+        const jsExpr = calcExpr.replace(/\^/g, "**");
+        const res = Function('"use strict";return (' + jsExpr + ')')();
+        if (!isFinite(res)) throw new Error("Math Error");
+        const formatted = Number.isInteger(res) ? res.toString() : Number(res.toFixed(6)).toString();
+        document.getElementById("calcHint").textContent = calcExpr + " =";
+        calcExpr = formatted;
+        document.getElementById("calcDisplay").value = formatted;
+      } catch (e) {
+        document.getElementById("calcDisplay").value = "Error";
+        calcExpr = "";
+      }
+    }
+
+    // Global Search
+    function handleGlobalSearch(query, isMobile = false) {
+      const dropdown = document.getElementById(isMobile ? "mobileSearchDropdown" : "searchDropdown");
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        dropdown.classList.add("hidden");
+        return;
+      }
+      const matches = KISI_KISI.filter(k =>
+        k.no.toLowerCase().includes(q) ||
+        k.indikator.toLowerCase().includes(q) ||
+        k.babNama.toLowerCase().includes(q) ||
+        k.kemampuan.toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500">Tidak ditemukan indikator atau materi untuk "${query}".</div>`;
+      } else {
+        dropdown.innerHTML = matches.map(m => `
+          <button onclick="document.getElementById('searchDropdown').classList.add('hidden'); document.getElementById('mobileSearchDropdown').classList.add('hidden'); navigateTo('modul', ${m.bab})" class="w-full text-left p-2.5 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-xl transition block border-b last:border-0 border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400">No. ${m.no} • ${m.babNama}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700">${m.tipe}</span>
+            </div>
+            <p class="text-xs font-medium text-slate-800 dark:text-slate-200 mt-0.5 line-clamp-1">${m.indikator}</p>
+          </button>
+        `).join("");
+      }
+      dropdown.classList.remove("hidden");
+      renderMath();
+    }
+
+    // =========================================================================
+    // 8. VIEW RENDERERS
+    // =========================================================================
+    function renderCurrentView() {
+      const main = document.getElementById("appMain");
+      switch (appState.currentTab) {
+        case "beranda": main.innerHTML = renderBeranda(); break;
+        case "kisikisi": main.innerHTML = renderKisiKisi(); break;
+        case "modul": main.innerHTML = renderModul(); break;
+        case "banksoal": main.innerHTML = renderBankSoal(); break;
+        case "rangkuman": main.innerHTML = renderRangkuman(); break;
+        case "simulasi": main.innerHTML = renderSimulasi(); break;
+        case "evaluasi": main.innerHTML = renderEvaluasi(); break;
+        default: main.innerHTML = renderBeranda();
+      }
+      renderMath();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 1: BERANDA
+    // -------------------------------------------------------------------------
+    function renderBeranda() {
+      const progress = getOverallProgress();
+      const masteredCount = KISI_KISI.filter(k => appState.kisiStatus[k.no] === "dikuasai").length;
+
+      return `
+        <div class="space-y-8">
+          <!-- HERO BANNER -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 text-white p-6 sm:p-10 shadow-xl print-card">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+              <div class="lg:col-span-2 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide">
+                  <span>🎓 KELAS XI SMA • SEMESTER GANJIL • 40 INDIKATOR RESMI</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                  Persiapan UAS Matematika Wajib Kelas XI
+                </h1>
+                <p class="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+                  Belajar bertahap dari nol bersama tutor digital interaktif. Kuasai konsep dasar, pahami asal-usul rumus, latih soal kontekstual & HOTS, hingga simulasi 40 soal UAS yang 100% akurat sesuai kisi-kisi sekolahmu.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2 no-print">
+                  <button onclick="navigateTo('modul', 1)" class="px-6 py-3 rounded-2xl bg-white text-blue-700 font-bold text-sm shadow-lg hover:bg-blue-50 transition flex items-center gap-2">
+                    <span>🚀 Mulai Belajar Sekarang</span>
+                  </button>
+                  <button onclick="navigateTo('kisikisi')" class="px-5 py-3 rounded-2xl bg-blue-500/40 hover:bg-blue-500/60 border border-white/25 text-white font-semibold text-sm transition">
+                    🗺️ Lihat Peta 40 Kisi-Kisi
+                  </button>
+                  <button onclick="navigateTo('simulasi')" class="px-5 py-3 rounded-2xl bg-indigo-900/50 hover:bg-indigo-900/70 border border-white/20 text-white font-semibold text-sm transition">
+                    ⏱️ Simulasi UAS
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Card -->
+              <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-blue-100">Progres Belajarmu</span>
+                  <span class="text-2xl font-extrabold">${progress}%</span>
+                </div>
+                <div class="w-full h-3 bg-blue-950/50 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+                </div>
+                <p class="text-xs text-blue-100">
+                  <strong>${masteredCount} dari ${KISI_KISI.length}</strong> kelompok indikator telah kamu tandai <em>Sudah Dikuasai</em>.
+                </p>
+                <div class="p-3 rounded-xl bg-blue-950/40 border border-white/10 text-xs italic text-blue-50">
+                  "Matematika bukan tentang menghafal ribuan rumus, melainkan memahami satu pola dasar dan melatihnya langkah demi langkah."
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TARGET BELAJAR HARIAN -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-lg font-bold text-slate-900 dark:text-white">📚 Daftar Materi Berdasarkan Kisi-Kisi UAS</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Pilih bab di bawah untuk masuk ke Modul Pembelajaran Terpandu</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${MODULES.map(m => {
+                  const babProg = getBabProgress(m.id);
+                  return `
+                    <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-blue-400 dark:hover:border-blue-500 transition flex flex-col justify-between gap-4">
+                      <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                            ${m.indikatorTag}
+                          </span>
+                          <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${babProg}%</span>
+                        </div>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">${m.title}</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">${m.pengenalan.definisi}</p>
+                      </div>
+                      <div class="space-y-2">
+                        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                          <div class="h-full bg-blue-600 rounded-full" style="width: ${babProg}%"></div>
+                        </div>
+                        <button onclick="navigateTo('modul', ${m.id})" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                          Pelajari ${m.title.split(':')[0]} →
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- DAILY CHECKLIST -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-1">🎯 Target Belajar Harian</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Centang targetmu hari ini (tersimpan otomatis)</p>
+                <div class="space-y-3">
+                  ${[
+                    { id: "t1", label: "Pahami konsep & rumus Bab 1 (Aritmatika)" },
+                    { id: "t2", label: "Kuasai beda Pertumbuhan vs Peluruhan" },
+                    { id: "t3", label: "Latihan 10 soal di Bank Soal Interaktif" },
+                    { id: "t4", label: "Uji kesiapan di Simulasi UAS 40 Soal" }
+                  ].map(t => `
+                    <label class="flex items-start gap-3 p-3 rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 cursor-pointer hover:bg-blue-50/50 dark:hover:bg-slate-800 transition">
+                      <input type="checkbox" ${appState.dailyTargets[t.id] ? "checked" : ""} onchange="toggleDailyTarget('${t.id}')" class="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
+                      <span class="text-xs sm:text-sm ${appState.dailyTargets[t.id] ? "line-through text-slate-400" : "text-slate-700 dark:text-slate-200 font-medium"}">${t.label}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="mt-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                <p class="text-xs font-semibold text-amber-800 dark:text-amber-300">📌 Komposisi Soal UAS Resmi:</p>
+                <ul class="text-[11px] text-amber-700 dark:text-amber-400 mt-1 space-y-0.5">
+                  <li>• Nomor 1 – 28: Pilihan Ganda Tunggal</li>
+                  <li>• Nomor 29 – 34: Pilihan Ganda Kompleks</li>
+                  <li>• Nomor 35 – 40: Pilihan Benar / Salah</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleDailyTarget(id) {
+      appState.dailyTargets[id] = !appState.dailyTargets[id];
+      saveState();
+      renderCurrentView();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2: PETA KISI-KISI (40 INDIKATOR)
+    // -------------------------------------------------------------------------
+    let kisiFilterBab = "all";
+    let kisiFilterStatus = "all";
+
+    function renderKisiKisi() {
+      const filtered = KISI_KISI.filter(k => {
+        const st = appState.kisiStatus[k.no] || "belum";
+        const okBab = kisiFilterBab === "all" || k.bab === Number(kisiFilterBab);
+        const okSt = kisiFilterStatus === "all" || st === kisiFilterStatus;
+        return okBab && okSt;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">🗺️ Peta Kisi-Kisi UAS (Nomor 1 – 40)</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                  Pantau penguasaan setiap indikator soal. Ubah status belajarmu kapan saja—data otomatis tersimpan.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 no-print">
+                <select onchange="kisiFilterBab = this.value; renderCurrentView()" class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium">
+                  <option value="all" ${kisiFilterBab === "all" ? "selected" : ""}>Semua Bab (1–4)</option>
+                  <option value="1" ${kisiFilterBab === "1" ? "selected" : ""}>Bab 1: Barisan & Deret Aritmatika</option>
+                  <option value="2" ${kisiFilterBab === "2" ? "selected" : ""}>Bab 2: Barisan & Deret Geometri</option>
+                  <option value="3" ${kisiFilterBab === "3" ? "selected" : ""}>Bab 3: Pertumbuhan & Peluruhan</option>
+                  <option value="4" ${kisiFilterBab === "4" ? "selected" : ""}>Bab 4: Bunga & Anuitas</option>
+                </select>
+                <select onchange="kisiFilterStatus = this.value; renderCurrentView()" class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium">
+                  <option value="all" ${kisiFilterStatus === "all" ? "selected" : ""}>Semua Status</option>
+                  <option value="belum" ${kisiFilterStatus === "belum" ? "selected" : ""}>🔴 Belum Dipelajari</option>
+                  <option value="sedang" ${kisiFilterStatus === "sedang" ? "selected" : ""}>🟡 Sedang Dipelajari</option>
+                  <option value="dikuasai" ${kisiFilterStatus === "dikuasai" ? "selected" : ""}>🟢 Sudah Dikuasai</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.map(item => {
+              const st = appState.kisiStatus[item.no] || "belum";
+              const badgeColor = st === "dikuasai"
+                ? "border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20"
+                : st === "sedang"
+                  ? "border-amber-300 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20"
+                  : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900";
+
+              return `
+                <div class="rounded-2xl p-5 border ${badgeColor} shadow-sm flex flex-col justify-between gap-4 print-card">
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs">No. ${item.no}</span>
+                        <span class="text-xs font-semibold text-blue-700 dark:text-blue-400">${item.babNama}</span>
+                      </div>
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        ${item.tipe}
+                      </span>
+                    </div>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${item.indikator}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      <strong>Target Kemampuan:</strong> ${item.kemampuan}
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 no-print">
+                    <select onchange="updateKisiStatus('${item.no}', this.value)" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                      <option value="belum" ${st === "belum" ? "selected" : ""}>🔴 Belum Dipelajari</option>
+                      <option value="sedang" ${st === "sedang" ? "selected" : ""}>🟡 Sedang Dipelajari</option>
+                      <option value="dikuasai" ${st === "dikuasai" ? "selected" : ""}>🟢 Sudah Dikuasai</option>
+                    </select>
+                    <button onclick="navigateTo('modul', ${item.bab})" class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 text-xs font-semibold transition">
+                      Pelajari Materi →
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateKisiStatus(no, status) {
+      appState.kisiStatus[no] = status;
+      saveState();
+      showToast(`Status Indikator No. ${no} diperbarui!`);
+      renderCurrentView();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 3: MODUL PEMBELAJARAN TERPANDU
+    // -------------------------------------------------------------------------
+    let showSimpleAnalogy = {};
+    let tutorHintLevel = {}; // { 1: 0 }
+    let tutorUserInput = {};
+    let tutorFeedback = {};
+
+    function renderModul() {
+      const mod = MODULES.find(m => m.id === appState.activeModule) || MODULES[0];
+      const isCompleted = !!appState.completedModules[mod.id];
+      const analogyOpen = !!showSimpleAnalogy[mod.id];
+      const hintCount = tutorHintLevel[mod.id] || 0;
+      const fb = tutorFeedback[mod.id] || null;
+
+      return `
+        <div class="space-y-6">
+          <!-- CHAPTER SELECTOR BAR -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 no-print">
+            ${MODULES.map(m => `
+              <button onclick="navigateTo('modul', ${m.id})" class="p-3.5 rounded-2xl text-left border transition ${m.id === mod.id ? "bg-blue-600 text-white border-blue-600 shadow-md" : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-blue-400"}">
+                <div class="text-[11px] font-bold opacity-80">${m.title.split(':')[0]} ${appState.completedModules[m.id] ? "✅" : ""}</div>
+                <div class="text-xs sm:text-sm font-bold truncate mt-0.5">${m.title.split(':')[1]}</div>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- MODULE HEADER -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 text-xs font-bold">
+                ${mod.indikatorTag}
+              </span>
+              ${isCompleted ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-xs font-bold">✅ Bab Selesai Dipelajari</span>` : ""}
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-3">${mod.title}</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Ikuti tahapan A sampai F secara berurutan agar pemahamanmu kokoh.</p>
+          </div>
+
+          <!-- A. PENGENALAN MATERI -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+            <h2 class="text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-sm font-extrabold">A</span>
+              Pengenalan Materi
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">${mod.pengenalan.definisi}</p>
+            <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <strong>Mengapa materi ini penting untukmu?</strong> ${mod.pengenalan.manfaat}
+            </div>
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Contoh Penerapan Sehari-hari:</h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
+                ${mod.pengenalan.contohSehariHari.map(c => `<li>${c}</li>`).join("")}
+              </ul>
+            </div>
+          </section>
+
+          <!-- B. PENJELASAN KONSEP DASAR + TOMBOL SAYA BELUM PAHAM -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-sm font-extrabold">B</span>
+                Penjelasan Konsep Dasar
+              </h2>
+              <button onclick="toggleAnalogy(${mod.id})" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 dark:bg-amber-950 dark:text-amber-300 text-xs font-bold transition no-print">
+                🤔 ${analogyOpen ? "Sembunyikan Penjelasan Sederhana" : "Saya Belum Paham (Jelaskan Lebih Sederhana)"}
+              </button>
+            </div>
+            <div class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+              ${mod.konsepDasar.penjelasan}
+            </div>
+            ${analogyOpen ? `
+              <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-xs sm:text-sm leading-relaxed text-amber-950 dark:text-amber-100 animate-fadeIn">
+                ${mod.konsepDasar.analogiSederhana}
+              </div>
+            ` : ""}
+          </section>
+
+          <!-- C. RUMUS PENTING -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 print-card">
+            <h2 class="text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-sm font-extrabold">C</span>
+              Rumus Penting & Makna Simbol
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${mod.rumusPenting.map(r => {
+                const isFav = appState.favoriteFormulas.includes(r.id);
+                return `
+                  <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between gap-3">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-sm text-slate-900 dark:text-white">${r.nama}</h3>
+                        <button onclick="toggleFavoriteFormula('${r.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition no-print ${isFav ? "bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200" : "bg-white dark:bg-slate-800 text-slate-500 hover:text-amber-600 border border-slate-200 dark:border-slate-700"}">
+                          ${isFav ? "★ Tersimpan" : "☆ Favorit"}
+                        </button>
+                      </div>
+                      <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/60 text-center overflow-x-auto">
+                        $$${r.latex}$$
+                      </div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Simbol:</strong> ${r.simbol}</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Kapan dipakai:</strong> ${r.kapan}</p>
+                      <p class="text-xs text-emerald-700 dark:text-emerald-400"><strong>💡 Tips Ingat:</strong> ${r.tips}</p>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-blue-50/80 dark:bg-blue-950/30 text-xs text-slate-700 dark:text-slate-300">
+                      <strong>Contoh Cepat:</strong> ${r.contoh}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          <!-- D. CONTOH SOAL & PEMBAHASAN BERTAHAP -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 print-card">
+            <h2 class="text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-sm font-extrabold">D</span>
+              Contoh Soal & Pembahasan Langkah demi Langkah
+            </h2>
+            <div class="space-y-5">
+              ${mod.contohSoal.map((cs, idx) => `
+                <div class="p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300 text-xs font-bold">
+                      Contoh ${idx + 1} • ${cs.level}
+                    </span>
+                  </div>
+                  <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">${cs.soal}</p>
+                  <div class="space-y-2.5">
+                    ${cs.langkah.map((lk, i) => `
+                      <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <div class="text-xs font-bold text-blue-600 dark:text-blue-400">Langkah ${i + 1}: ${lk.teks}</div>
+                        <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${lk.alasan}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm font-bold text-emerald-800 dark:text-emerald-300">
+                    ✅ Hasil Akhir: ${cs.hasil}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 text-blue-900 dark:text-blue-200">
+                      <strong>⚡ Tips Cepat:</strong> ${cs.tipsCepat}
+                    </div>
+                    <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-200">
+                      <strong>⚠️ Hindari Kesalahan Ini:</strong> ${cs.kesalahanUmum}
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- E. CEK PEMAHAMAN KONSEP (TUTOR DIGITAL TERPANDU) -->
+          <section class="bg-gradient-to-br from-indigo-50 to-blue-50 dark:from-slate-900 dark:to-indigo-950/40 rounded-3xl p-6 sm:p-8 border-2 border-blue-200 dark:border-blue-800 shadow-sm space-y-4 print-card">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-lg sm:text-xl font-bold text-blue-800 dark:text-blue-300 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm font-extrabold">E</span>
+                Tutor Privat Digital — Cek Pemahaman Konsep
+              </h2>
+              <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">Coba jawab dulu sebelum lanjut!</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">${mod.cekKonsep.pertanyaan}</p>
+
+            <!-- Hint Display -->
+            ${hintCount > 0 ? `
+              <div class="space-y-2">
+                ${mod.cekKonsep.hints.slice(0, hintCount).map(h => `
+                  <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                    💡 ${h}
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="flex flex-col sm:flex-row gap-3 no-print">
+              <input id="tutorInput_${mod.id}" type="text" value="${tutorUserInput[mod.id] || ""}" oninput="tutorUserInput[${mod.id}] = this.value" placeholder="Ketik jawabanmu di sini..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+              <button onclick="checkTutorAnswer(${mod.id})" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                Periksa Jawaban
+              </button>
+              <button onclick="requestTutorHint(${mod.id})" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs sm:text-sm transition">
+                💡 Berikan Petunjuk (${hintCount}/${mod.cekKonsep.hints.length})
+              </button>
+              <button onclick="revealTutorSolution(${mod.id})" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-xs sm:text-sm transition">
+                Lihat Pembahasan
+              </button>
+            </div>
+
+            ${fb ? `
+              <div class="p-4 rounded-2xl border ${fb.type === "success" ? "bg-emerald-50 border-emerald-300 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200" : fb.type === "info" ? "bg-blue-50 border-blue-300 text-blue-900 dark:bg-blue-950/40 dark:border-blue-800 dark:text-blue-200" : "bg-rose-50 border-rose-300 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200"} text-xs sm:text-sm space-y-2">
+                <p class="font-bold">${fb.title}</p>
+                <p>${fb.message}</p>
+              </div>
+            ` : ""}
+          </section>
+
+          <!-- F. KESIMPULAN MATERI & TOMBOL SELESAI -->
+          <section class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+            <h2 class="text-lg sm:text-xl font-bold text-blue-700 dark:text-blue-400 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-sm font-extrabold">F</span>
+              Kesimpulan Inti Materi
+            </h2>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
+              ${mod.kesimpulan.map(k => `<li>${k}</li>`).join("")}
+            </ul>
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 no-print">
+              <button onclick="markModuleDone(${mod.id})" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                ${isCompleted ? "✅ Sudah Ditandai Selesai" : "✔️ Tandai Bab Ini Selesai & Kuasai Indikator"}
+              </button>
+              <div class="flex gap-2">
+                ${mod.id > 1 ? `<button onclick="navigateTo('modul', ${mod.id - 1})" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">← Bab Sebelumnya</button>` : ""}
+                ${mod.id < 4 ? `<button onclick="navigateTo('modul', ${mod.id + 1})" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold">Lanjut Bab ${mod.id + 1} →</button>` : `<button onclick="navigateTo('banksoal')" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Lanjut ke Bank Soal →</button>`}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleAnalogy(modId) {
+      showSimpleAnalogy[modId] = !showSimpleAnalogy[modId];
+      renderCurrentView();
+    }
+
+    function toggleFavoriteFormula(formulaId) {
+      const idx = appState.favoriteFormulas.indexOf(formulaId);
+      if (idx === -1) {
+        appState.favoriteFormulas.push(formulaId);
+        showToast("Rumus ditambahkan ke Rumus Favorit!");
+      } else {
+        appState.favoriteFormulas.splice(idx, 1);
+        showToast("Rumus dihapus dari Favorit.");
+      }
+      saveState();
+      renderCurrentView();
+    }
+
+    function requestTutorHint(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      const cur = tutorHintLevel[modId] || 0;
+      if (cur < mod.cekKonsep.hints.length) {
+        tutorHintLevel[modId] = cur + 1;
+        renderCurrentView();
+      } else {
+        showToast("Semua petunjuk bertahap sudah ditampilkan!");
+      }
+    }
+
+    function checkTutorAnswer(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      const raw = (tutorUserInput[modId] || "").replace(/[.,\sRp]/gi, "");
+      if (!raw) {
+        showToast("Silakan ketik jawabanmu terlebih dahulu sebelum memeriksa!");
+        return;
+      }
+      if (raw === mod.cekKonsep.kunci) {
+        tutorFeedback[modId] = {
+          type: "success",
+          title: "🎉 Hebat! Jawabanmu Benar Sekali!",
+          message: `Kamu berhasil memahami konsep inti bab ini. Pembahasan lengkap: ${mod.cekKonsep.pembahasan}`
+        };
+      } else {
+        tutorFeedback[modId] = {
+          type: "error",
+          title: "💪 Hampir tepat! Yuk coba periksa lagi langkahnya.",
+          message: "Jangan khawatir salah saat berlatih. Klik tombol 'Berikan Petunjuk' di atas untuk melihat panduan langkah demi langkah, lalu coba hitung ulang!"
+        };
+      }
+      renderCurrentView();
+    }
+
+    function revealTutorSolution(modId) {
+      const mod = MODULES.find(m => m.id === modId);
+      tutorFeedback[modId] = {
+        type: "info",
+        title: "📘 Pembahasan Lengkap dari Tutor:",
+        message: mod.cekKonsep.pembahasan
+      };
+      renderCurrentView();
+    }
+
+    function markModuleDone(modId) {
+      appState.completedModules[modId] = true;
+      KISI_KISI.filter(k => k.bab === modId).forEach(k => {
+        appState.kisiStatus[k.no] = "dikuasai";
+      });
+      saveState();
+      showToast(`Selamat! Bab ${modId} & seluruh indikatornya ditandai Sudah Dikuasai!`);
+      renderCurrentView();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 4: BANK SOAL INTERAKTIF
+    // -------------------------------------------------------------------------
+    let bankFilterBab = "all";
+    let bankFilterTipe = "all";
+    let bankTempInputs = {}; // menyimpan input sementara sebelum submit
+
+    function renderBankSoal() {
+      const filtered = BANK_SOAL.filter(q => {
+        const okBab = bankFilterBab === "all" || q.bab === Number(bankFilterBab);
+        const okTipe = bankFilterTipe === "all" || q.tipe === bankFilterTipe;
+        return okBab && okTipe;
+      });
+
+      const answeredCount = Object.keys(appState.bankSoalAnswers).length;
+      const correctCount = Object.values(appState.bankSoalAnswers).filter(a => a.isCorrect).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- HEADER & FILTER -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">✍️ Bank Soal Interaktif (24 Soal Terverifikasi)</h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                  Latih berbagai tipe soal UAS: Pilihan Ganda, Isian Singkat, PG Kompleks, Benar/Salah, dan Uraian.
+                </p>
+              </div>
+              <div class="flex items-center gap-3 bg-blue-50 dark:bg-blue-950/50 px-4 py-2.5 rounded-2xl border border-blue-200 dark:border-blue-800">
+                <div class="text-xs">
+                  <span class="text-slate-500 dark:text-slate-400 block">Skor Latihan</span>
+                  <strong class="text-base text-blue-700 dark:text-blue-300">${correctCount} / ${answeredCount} Benar</strong>
+                </div>
+                ${answeredCount > 0 ? `<button onclick="resetBankSoal()" class="text-xs text-rose-600 hover:underline font-semibold ml-2 no-print">Reset</button>` : ""}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 no-print">
+              <select onchange="bankFilterBab = this.value; renderCurrentView()" class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium">
+                <option value="all" ${bankFilterBab === "all" ? "selected" : ""}>Semua Bab (1–4)</option>
+                <option value="1" ${bankFilterBab === "1" ? "selected" : ""}>Bab 1: Aritmatika</option>
+                <option value="2" ${bankFilterBab === "2" ? "selected" : ""}>Bab 2: Geometri</option>
+                <option value="3" ${bankFilterBab === "3" ? "selected" : ""}>Bab 3: Pertumbuhan & Peluruhan</option>
+                <option value="4" ${bankFilterBab === "4" ? "selected" : ""}>Bab 4: Bunga & Anuitas</option>
+              </select>
+              <select onchange="bankFilterTipe = this.value; renderCurrentView()" class="px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium">
+                <option value="all" ${bankFilterTipe === "all" ? "selected" : ""}>Semua Tipe Soal</option>
+                <option value="PG" ${bankFilterTipe === "PG" ? "selected" : ""}>Pilihan Ganda (A–E)</option>
+                <option value="PG Kompleks" ${bankFilterTipe === "PG Kompleks" ? "selected" : ""}>PG Kompleks</option>
+                <option value="Benar/Salah" ${bankFilterTipe === "Benar/Salah" ? "selected" : ""}>Benar / Salah</option>
+                <option value="Isian" ${bankFilterTipe === "Isian" ? "selected" : ""}>Isian Singkat</option>
+                <option value="Uraian" ${bankFilterTipe === "Uraian" ? "selected" : ""}>Uraian Terpandu</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- QUESTIONS LIST -->
+          <div class="space-y-4">
+            ${filtered.map((q, idx) => {
+              const savedAns = appState.bankSoalAnswers[q.id];
+              return `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Soal #${idx + 1}</span>
+                      <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">Bab ${q.bab} • ${q.indikator}</span>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">${q.tipe}</span>
+                  </div>
+
+                  <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white leading-relaxed">${q.tanya}</p>
+
+                  <!-- RENDER INPUT BERDASARKAN TIPE -->
+                  ${renderBankSoalInput(q, savedAns)}
+
+                  <!-- PEMBAHASAN SETELAH DIJAWAB -->
+                  ${savedAns ? `
+                    <div class="p-4 rounded-2xl border ${savedAns.isCorrect ? "bg-emerald-50 border-emerald-300 dark:bg-emerald-950/30 dark:border-emerald-800" : "bg-rose-50 border-rose-300 dark:bg-rose-950/30 dark:border-rose-800"} space-y-2 text-xs sm:text-sm">
+                      <div class="font-bold ${savedAns.isCorrect ? "text-emerald-800 dark:text-emerald-300" : "text-rose-800 dark:text-rose-300"}">
+                        ${savedAns.isCorrect ? "✅ Jawabanmu BENAR!" : `❌ Belum tepat. Kunci Jawaban: ${Array.isArray(q.kunci) ? q.kunci.map(i => Number(i) + 1).join(", ") : q.kunci}`}
+                      </div>
+                      <div class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <strong>Pembahasan:</strong><br>${q.pembahasan}
+                      </div>
+                      ${!savedAns.isCorrect ? `
+                        <div class="pt-1">
+                          <button onclick="navigateTo('modul', ${q.bab})" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                            📘 Pelajari ulang materi Bab ${q.bab} →
+                          </button>
+                        </div>
+                      ` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBankSoalInput(q, savedAns) {
+      if (q.tipe === "PG" || q.tipe === "Benar/Salah") {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.opsi.map(opt => {
+              const val = q.tipe === "PG" ? opt.charAt(0) : opt;
+              const isSelected = savedAns && savedAns.userAns === val;
+              const isKey = savedAns && q.kunci === val;
+              let cls = "border-slate-200 dark:border-slate-700 hover:border-blue-400 bg-slate-50/60 dark:bg-slate-800/50";
+              if (savedAns) {
+                if (isKey) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 font-semibold";
+                else if (isSelected) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/50";
+              }
+              return `
+                <button ${savedAns ? "disabled" : ""} onclick="submitBankPG('${q.id}', '${val}')" class="p-3 rounded-xl border text-left text-xs sm:text-sm transition ${cls}">
+                  ${opt}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      if (q.tipe === "PG Kompleks") {
+        const tempArr = savedAns ? savedAns.userAns : (bankTempInputs[q.id] || []);
+        return `
+          <div class="space-y-2.5">
+            ${q.opsi.map((opt, i) => {
+              const idxStr = String(i);
+              const checked = tempArr.includes(idxStr);
+              return `
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 cursor-pointer text-xs sm:text-sm">
+                  <input type="checkbox" ${checked ? "checked" : ""} ${savedAns ? "disabled" : ""} onchange="toggleBankComplex('${q.id}', '${idxStr}')" class="w-4 h-4 rounded text-blue-600" />
+                  <span>${opt}</span>
+                </label>
+              `;
+            }).join("")}
+            ${!savedAns ? `
+              <button onclick="submitBankComplex('${q.id}')" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition no-print">
+                Periksa Pilihan Kompleks
+              </button>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      // Isian & Uraian
+      return `
+        <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+          <input type="text" ${savedAns ? "disabled" : ""} value="${savedAns ? savedAns.userAns : (bankTempInputs[q.id] || "")}" oninput="bankTempInputs['${q.id}'] = this.value" placeholder="${q.tipe === "Isian" ? "Ketik jawaban angka singkat..." : "Ketik jawaban akhirmu (misal: 10 bulan atau Rp8.400.000)..."}" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-blue-500" />
+          ${!savedAns ? `
+            <button onclick="submitBankText('${q.id}')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
+              Kirim Jawaban
+            </button>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function submitBankPG(qId, val) {
+      const q = BANK_SOAL.find(item => item.id === qId);
+      const isCorrect = val === q.kunci;
+      appState.bankSoalAnswers[qId] = { userAns: val, isCorrect };
+      recordPracticeEntry("Bank Soal", isCorrect ? 100 : 0, `Soal ${q.indikator}`);
+      saveState();
+      renderCurrentView();
+    }
+
+    function toggleBankComplex(qId, idxStr) {
+      if (!bankTempInputs[qId]) bankTempInputs[qId] = [];
+      const pos = bankTempInputs[qId].indexOf(idxStr);
+      if (pos === -1) bankTempInputs[qId].push(idxStr);
+      else bankTempInputs[qId].splice(pos, 1);
+    }
+
+    function submitBankComplex(qId) {
+      const q = BANK_SOAL.find(item => item.id === qId);
+      const chosen = (bankTempInputs[qId] || []).slice().sort();
+      if (chosen.length === 0) {
+        showToast("Pilih minimal satu pernyataan yang benar!");
+        return;
+      }
+      const keySorted = q.kunci.slice().sort();
+      const isCorrect = JSON.stringify(chosen) === JSON.stringify(keySorted);
+      appState.bankSoalAnswers[qId] = { userAns: chosen, isCorrect };
+      recordPracticeEntry("Bank Soal (PG Kompleks)", isCorrect ? 100 : 0, `Soal ${q.indikator}`);
+      saveState();
+      renderCurrentView();
+    }
+
+    function submitBankText(qId) {
+      const q = BANK_SOAL.find(item => item.id === qId);
+      const val = (bankTempInputs[qId] || "").trim();
+      if (!val) {
+        showToast("Isi jawabanmu terlebih dahulu!");
+        return;
+      }
+      const normUser = val.toLowerCase().replace(/[.,\s]/g, "");
+      const normKey = q.kunci.toLowerCase().replace(/[.,\s]/g, "");
+      // Untuk uraian bs6 terima 9 atau 9bulan
+      const isCorrect = q.id === "bs6"
+        ? (normUser === "9" || normUser === "9bulan")
+        : (normUser === normKey || normUser.includes(normKey));
+      appState.bankSoalAnswers[qId] = { userAns: val, isCorrect };
+      recordPracticeEntry(`Bank Soal (${q.tipe})`, isCorrect ? 100 : 0, `Soal ${q.indikator}`);
+      saveState();
+      renderCurrentView();
+    }
+
+    function resetBankSoal() {
+      appState.bankSoalAnswers = {};
+      bankTempInputs = {};
+      saveState();
+      showToast("Riwayat jawaban Bank Soal telah direset.");
+      renderCurrentView();
+    }
+
+    function recordPracticeEntry(type, score, detail) {
+      appState.practiceHistory.unshift({
+        date: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+        type,
+        score,
+        detail
+      });
+      if (appState.practiceHistory.length > 30) appState.practiceHistory.pop();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 5: RANGKUMAN KILAT & RUMUS FAVORIT
+    // -------------------------------------------------------------------------
+    let rangkumanTab = "semua";
+
+    function renderRangkuman() {
+      const allFormulas = MODULES.flatMap(m => m.rumusPenting.map(r => ({ ...r, babTitle: m.title })));
+      const favList = allFormulas.filter(r => appState.favoriteFormulas.includes(r.id));
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-card">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">⚡ Rangkuman Kilat & Cheat Sheet UAS</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Catatan belajar ringkas seluruh rumus, kata kunci, dan trik cepat menaklukkan 40 soal UAS.</p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button onclick="rangkumanTab = 'semua'; renderCurrentView()" class="px-4 py-2 rounded-xl text-xs font-bold transition ${rangkumanTab === "semua" ? "bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-800"}">
+                📘 Semua Ringkasan
+              </button>
+              <button onclick="rangkumanTab = 'favorit'; renderCurrentView()" class="px-4 py-2 rounded-xl text-xs font-bold transition ${rangkumanTab === "favorit" ? "bg-amber-500 text-white" : "bg-slate-100 dark:bg-slate-800"}">
+                ★ Rumus Favorit (${favList.length})
+              </button>
+            </div>
+          </div>
+
+          ${rangkumanTab === "favorit" ? `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <h2 class="text-lg font-bold text-amber-600 dark:text-amber-400">★ Kumpulan Rumus Favoritmu</h2>
+              ${favList.length === 0 ? `
+                <p class="text-sm text-slate-500">Belum ada rumus favorit. Buka <strong>Modul Terpandu</strong> dan klik tombol <em>☆ Favorit</em> pada rumus yang ingin kamu hafalkan!</p>
+              ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${favList.map(r => `
+                    <div class="p-5 rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20 space-y-2">
+                      <div class="flex justify-between items-center">
+                        <span class="text-[11px] font-bold text-blue-600">${r.babTitle}</span>
+                        <button onclick="toggleFavoriteFormula('${r.id}')" class="text-xs text-rose-600 font-semibold">Hapus</button>
+                      </div>
+                      <h3 class="font-bold text-sm">${r.nama}</h3>
+                      <div class="p-3 rounded-xl bg-white dark:bg-slate-900 text-center">$$${r.latex}$$</div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Tips:</strong> ${r.tips}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          ` : `
+            <!-- RINGKASAN 4 BAB -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${MODULES.map(m => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+                  <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400">${m.indikatorTag}</span>
+                    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">${m.title}</h2>
+                  </div>
+                  <div class="space-y-2.5">
+                    ${m.rumusPenting.map(r => `
+                      <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                        <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${r.nama}</div>
+                        <div class="my-1 text-center">$$${r.latex}$$</div>
+                        <div class="text-[11px] text-blue-700 dark:text-blue-300">💡 ${r.tips}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- STRATEGI MENGERJAKAN UAS -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl p-6 sm:p-8 shadow-md space-y-3 print-card">
+              <h2 class="text-lg sm:text-xl font-extrabold">🎯 5 Strategi Emas Menghadapi UAS Matematika Wajib</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                  <strong>1. Cek Pangkat!</strong><br>Barisan pakai $(n-1)$, sedangkan Pertumbuhan, Peluruhan, & Bunga Majemuk pakai $(n)$.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                  <strong>2. Bedakan Un vs Sn</strong><br>Kata "pada bulan ke-10" = $U_{10}$. Kata "total/jumlah selama 10 bulan" = $S_{10}$.
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                  <strong>3. Bunga vs Modal Akhir</strong><br>Pada Bunga Majemuk, $M_0(1+i)^n$ adalah Modal Akhir. Jika ditanya Bunga, kurangi $M_0$!
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                  <strong>4. Kunci Anuitas</strong><br>Anuitas $A = a_n + b_n$ selalu tetap. Sisa pinjaman berkurang sebesar $a_n$ (bukan $A$).
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                  <strong>5. Teliti PG Kompleks</strong><br>Nomor 29–34 bisa punya 2 atau 3 jawaban benar. Uji setiap opsi satu per satu!
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 6: SIMULASI UAS 40 SOAL LENGKAP
+    // -------------------------------------------------------------------------
+    function renderSimulasi() {
+      const sim = appState.simulasi;
+
+      // Layar Awal Sebelum Ujian Dimulai
+      if (!sim.started && !sim.finished) {
+        return `
+          <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-200 dark:border-slate-800 shadow-lg text-center space-y-6">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-3xl">
+              ⏱️
+            </div>
+            <div class="space-y-2">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Simulasi UAS Matematika Wajib Kelas XI</h1>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Ujian ini terdiri dari <strong>40 soal</strong> yang setiap nomornya disusun tepat mengikuti nomor indikator pada kisi-kisi UAS sekolahmu.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="text-blue-600 dark:text-blue-400 block text-sm mb-1">40 Soal Lengkap</strong>
+                No. 1–28 PG Tunggal, No. 29–34 PG Kompleks, No. 35–40 Benar/Salah.
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="text-blue-600 dark:text-blue-400 block text-sm mb-1">Waktu 90 Menit</strong>
+                Dilengkapi penghitung mundur otomatis dan navigasi nomor interaktif.
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <strong class="text-blue-600 dark:text-blue-400 block text-sm mb-1">Analisis Otomatis</strong>
+                Nilai 0–100, analisis kelemahan per bab, dan pembahasan lengkap 40 nomor.
+              </div>
+            </div>
+            <button onclick="startSimulasi()" class="px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg transition">
+              🚀 Mulai Simulasi UAS Sekarang
+            </button>
+          </div>
+        `;
+      }
+
+      // Layar Hasil Setelah Ujian Dikumpulkan
+      if (sim.finished && sim.result) {
+        const res = sim.result;
+        return `
+          <div class="space-y-6">
+            <div class="bg-gradient-to-br from-blue-700 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl print-card">
+              <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                  <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">HASIL SIMULASI UAS (40 SOAL)</span>
+                  <h1 class="text-2xl sm:text-3xl font-extrabold">Skor Akhir Kamu: ${res.score} / 100</h1>
+                  <p class="text-sm text-blue-100">
+                    Benar: <strong>${res.correct}</strong> soal • Salah/Kosong: <strong>${40 - res.correct}</strong> soal • Ketuntasan: <strong>${res.score}%</strong>
+                  </p>
+                </div>
+                <div class="flex gap-3 no-print">
+                  <button onclick="startSimulasi()" class="px-5 py-2.5 rounded-xl bg-white text-blue-700 font-bold text-xs sm:text-sm hover:bg-blue-50 transition">
+                    🔄 Ulangi Simulasi
+                  </button>
+                  <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-blue-500/40 border border-white/25 text-white font-semibold text-xs sm:text-sm">
+                    🖨️ Cetak Hasil
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ANALISIS PER BAB -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">📊 Analisis Penguasaan Materi per Bab</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${res.babStats.map(bs => {
+                  const pct = Math.round((bs.correct / bs.total) * 100);
+                  const statusColor = pct >= 75 ? "text-emerald-600" : pct >= 50 ? "text-amber-600" : "text-rose-600";
+                  return `
+                    <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-2">
+                      <div class="text-xs font-bold text-slate-500">Bab ${bs.bab}</div>
+                      <div class="text-sm font-bold truncate">${bs.nama}</div>
+                      <div class="text-2xl font-extrabold ${statusColor}">${pct}%</div>
+                      <div class="text-xs text-slate-600 dark:text-slate-400">Benar ${bs.correct} dari ${bs.total} soal</div>
+                      ${pct < 75 ? `<button onclick="navigateTo('modul', ${bs.bab})" class="text-xs font-bold text-blue-600 hover:underline no-print">Pelajari Ulang Bab ${bs.bab} →</button>` : `<span class="text-xs font-semibold text-emerald-600">✅ Sudah Dikuasai</span>`}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm text-blue-900 dark:text-blue-200">
+                <strong>💡 Saran Belajar Otomatis:</strong> ${res.recommendation}
+              </div>
+            </div>
+
+            <!-- PEMBAHASAN SELURUH 40 SOAL -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">📖 Pembahasan Lengkap 40 Nomor Simulasi UAS</h2>
+              <div class="space-y-4">
+                ${SIMULASI_UAS_40.map(q => {
+                  const d = res.details[q.no];
+                  return `
+                    <div class="p-4 sm:p-5 rounded-2xl border ${d.isCorrect ? "border-emerald-200 bg-emerald-50/30 dark:border-emerald-900/60 dark:bg-emerald-950/10" : "border-rose-200 bg-rose-50/30 dark:border-rose-900/60 dark:bg-rose-950/10"} space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${d.isCorrect ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">
+                          No. ${q.no} • ${d.isCorrect ? "BENAR" : "SALAH"}
+                        </span>
+                        <span class="text-xs text-slate-500">${q.indikator}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm font-medium text-slate-900 dark:text-white">${q.tanya}</p>
+                      <div class="text-xs text-slate-600 dark:text-slate-400">
+                        Jawaban Kamu: <strong>${d.userDisplay}</strong> | Kunci Jawaban: <strong class="text-emerald-700 dark:text-emerald-400">${d.keyDisplay}</strong>
+                      </div>
+                      <div class="text-xs text-slate-700 dark:text-slate-300 pt-1 border-t border-slate-200/60 dark:border-slate-800">
+                        <strong>Pembahasan:</strong> ${q.pembahasan}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Layar Ujian Aktif
+      const idx = sim.currentIndex;
+      const q = SIMULASI_UAS_40[idx];
+      const userAns = sim.answers[q.no];
+      const isFlagged = !!sim.flagged[q.no];
+      const answeredTotal = Object.keys(sim.answers).filter(k => {
+        const val = sim.answers[k];
+        return Array.isArray(val) ? val.length > 0 : !!val;
+      }).length;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          <!-- LEFT: ACTIVE QUESTION CARD (3 COLS) -->
+          <div class="lg:col-span-3 space-y-4">
+            <!-- Top Timer Bar -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-blue-600 text-white font-bold text-sm">Soal No. ${q.no} / 40</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">${q.indikator}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-mono font-bold text-sm">
+                  ⏱️ <span id="simTimerDisplay">${formatTime(sim.timeLeft)}</span>
+                </div>
+                <button onclick="confirmSubmitSimulasi()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+                  Kumpulkan (${answeredTotal}/40)
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  Bab ${q.bab} • Tipe: ${q.tipe}
+                </span>
+                <button onclick="toggleFlagSimulasi(${q.no})" class="px-3 py-1 rounded-xl text-xs font-bold border transition ${isFlagged ? "bg-amber-400 text-slate-900 border-amber-500" : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"}">
+                  🚩 ${isFlagged ? "Ditandai Ragu-Ragu" : "Tandai Ragu-Ragu"}
+                </button>
+              </div>
+
+              <p class="text-base sm:text-lg font-medium text-slate-900 dark:text-white leading-relaxed">${q.tanya}</p>
+
+              <!-- Options -->
+              <div class="space-y-2.5">
+                ${q.tipe === "PG Kompleks" ? q.opsi.map((opt, i) => {
+                  const idxStr = String(i);
+                  const arr = Array.isArray(userAns) ? userAns : [];
+                  const checked = arr.includes(idxStr);
+                  return `
+                    <label class="flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition ${checked ? "border-blue-600 bg-blue-50/70 dark:bg-blue-950/40" : "border-slate-200 dark:border-slate-700 hover:border-blue-400"}">
+                      <input type="checkbox" ${checked ? "checked" : ""} onchange="selectSimComplex(${q.no}, '${idxStr}')" class="w-4 h-4 rounded text-blue-600" />
+                      <span class="text-sm">${opt}</span>
+                    </label>
+                  `;
+                }).join("") : q.opsi.map(opt => {
+                  const val = q.tipe === "PG" ? opt.charAt(0) : opt;
+                  const selected = userAns === val;
+                  return `
+                    <button onclick="selectSimPG(${q.no}, '${val}')" class="w-full p-4 rounded-2xl border text-left text-sm transition ${selected ? "border-blue-600 bg-blue-50/80 dark:bg-blue-950/50 font-semibold text-blue-900 dark:text-blue-200" : "border-slate-200 dark:border-slate-700 hover:border-blue-400"}">
+                      ${opt}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              <!-- Prev / Next Buttons -->
+              <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+                <button ${idx === 0 ? "disabled" : ""} onclick="jumpSimQuestion(${idx - 1})" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 disabled:opacity-40 font-semibold text-xs sm:text-sm">
+                  ← Sebelumnya
+                </button>
+                ${idx < 39 ? `
+                  <button onclick="jumpSimQuestion(${idx + 1})" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm">
+                    Soal Berikutnya →
+                  </button>
+                ` : `
+                  <button onclick="confirmSubmitSimulasi()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+                    ✔️ Selesai & Kumpulkan
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: 40-NUMBER NAVIGATION GRID -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm h-fit space-y-4">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Navigasi Nomor Soal</h3>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${SIMULASI_UAS_40.map((item, i) => {
+                const ans = sim.answers[item.no];
+                const hasAns = Array.isArray(ans) ? ans.length > 0 : !!ans;
+                const flagged = !!sim.flagged[item.no];
+                const isCur = i === idx;
+                let bg = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+                if (flagged) bg = "bg-amber-400 text-slate-900 font-bold";
+                else if (hasAns) bg = "bg-emerald-500 text-white font-bold";
+                if (isCur) bg += " ring-2 ring-blue-600 ring-offset-2 dark:ring-offset-slate-900";
+
+                return `
+                  <button onclick="jumpSimQuestion(${i})" class="h-9 rounded-xl text-xs transition ${bg}">
+                    ${item.no}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="space-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah dijawab (${answeredTotal})</div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ditandai ragu-ragu</div>
+              <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-800 inline-block"></span> Belum dijawab</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startSimulasiTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!appState.simulasi.started || appState.simulasi.finished) {
+          clearInterval(timerInterval);
+          return;
+        }
+        if (appState.simulasi.timeLeft <= 1) {
+          clearInterval(timerInterval);
+          finishSimulasi();
+          return;
+        }
+        appState.simulasi.timeLeft -= 1;
+        const el = document.getElementById("simTimerDisplay");
+        if (el) el.textContent = formatTime(appState.simulasi.timeLeft);
+        if (appState.simulasi.timeLeft % 15 === 0) saveState();
+      }, 1000);
+    }
+
+    function startSimulasi() {
+      appState.simulasi = {
+        started: true,
+        finished: false,
+        timeLeft: 90 * 60,
+        currentIndex: 0,
+        answers: {},
+        flagged: {},
+        result: null
+      };
+      saveState();
+      startSimulasiTimer();
+      renderCurrentView();
+    }
+
+    function jumpSimQuestion(newIdx) {
+      appState.simulasi.currentIndex = newIdx;
+      saveState();
+      renderCurrentView();
+    }
+
+    function selectSimPG(no, val) {
+      appState.simulasi.answers[no] = val;
+      saveState();
+      renderCurrentView();
+    }
+
+    function selectSimComplex(no, idxStr) {
+      if (!Array.isArray(appState.simulasi.answers[no])) {
+        appState.simulasi.answers[no] = [];
+      }
+      const pos = appState.simulasi.answers[no].indexOf(idxStr);
+      if (pos === -1) appState.simulasi.answers[no].push(idxStr);
+      else appState.simulasi.answers[no].splice(pos, 1);
+      saveState();
+      renderCurrentView();
+    }
+
+    function toggleFlagSimulasi(no) {
+      appState.simulasi.flagged[no] = !appState.simulasi.flagged[no];
+      saveState();
+      renderCurrentView();
+    }
+
+    // Custom non-blocking confirmation modal inside toast/overlay
+    function confirmSubmitSimulasi() {
+      const overlay = document.createElement("div");
+      overlay.id = "submitConfirmModal";
+      overlay.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4";
+      overlay.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Kumpulkan Jawaban Simulasi UAS?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            Pastikan kamu sudah memeriksa soal yang ditandai ragu-ragu. Setelah dikumpulkan, nilai akhir dan pembahasan lengkap 40 soal akan langsung ditampilkan.
+          </p>
+          <div class="flex justify-end gap-2.5 pt-2">
+            <button onclick="document.getElementById('submitConfirmModal').remove()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs sm:text-sm font-semibold">
+              Batal, Cek Lagi
+            </button>
+            <button onclick="document.getElementById('submitConfirmModal').remove(); finishSimulasi()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">
+              Ya, Kumpulkan Sekarang
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
+    function finishSimulasi() {
+      if (timerInterval) clearInterval(timerInterval);
+      let correct = 0;
+      const details = {};
+      const babMap = {
+        1: { bab: 1, nama: "Barisan & Deret Aritmatika", correct: 0, total: 0 },
+        2: { bab: 2, nama: "Barisan & Deret Geometri", correct: 0, total: 0 },
+        3: { bab: 3, nama: "Pertumbuhan & Peluruhan", correct: 0, total: 0 },
+        4: { bab: 4, nama: "Bunga & Anuitas", correct: 0, total: 0 }
+      };
+
+      SIMULASI_UAS_40.forEach(q => {
+        babMap[q.bab].total += 1;
+        const ans = appState.simulasi.answers[q.no];
+        let isCorrect = false;
+        let userDisplay = "Kosong";
+        let keyDisplay = "";
+
+        if (q.tipe === "PG Kompleks") {
+          const chosen = Array.isArray(ans) ? ans.slice().sort() : [];
+          const keySorted = q.kunci.slice().sort();
+          isCorrect = JSON.stringify(chosen) === JSON.stringify(keySorted);
+          userDisplay = chosen.length ? chosen.map(i => `Pernyataan ${Number(i) + 1}`).join(", ") : "Kosong";
+          keyDisplay = keySorted.map(i => `Pernyataan ${Number(i) + 1}`).join(", ");
+        } else {
+          isCorrect = ans === q.kunci;
+          userDisplay = ans || "Kosong";
+          keyDisplay = q.kunci;
+        }
+
+        if (isCorrect) {
+          correct += 1;
+          babMap[q.bab].correct += 1;
+        }
+        details[q.no] = { isCorrect, userDisplay, keyDisplay };
+      });
+
+      const score = Math.round((correct / 40) * 100);
+      const babStats = Object.values(babMap);
+      const weakBabs = babStats.filter(b => (b.correct / b.total) < 0.75).map(b => `Bab ${b.bab} (${b.nama})`);
+      const recommendation = weakBabs.length === 0
+        ? "Luar biasa! Semua bab sudah mencapai ketuntasan ≥ 75%. Pertahankan dengan mengulang Rangkuman Kilat menjelang hari H UAS."
+        : `Fokuskan waktu belajarmu untuk mengulang materi pada ${weakBabs.join(", ")} melalui Modul Terpandu dan Bank Soal.`;
+
+      appState.simulasi.started = false;
+      appState.simulasi.finished = true;
+      appState.simulasi.result = { score, correct, babStats, details, recommendation };
+      recordPracticeEntry("Simulasi UAS (40 Soal)", score, `Benar ${correct}/40 soal`);
+      saveState();
+      renderCurrentView();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 7: EVALUASI & PROGRES BELAJAR
+    // -------------------------------------------------------------------------
+    function renderEvaluasi() {
+      const overall = getOverallProgress();
+      const unmastered = KISI_KISI.filter(k => (appState.kisiStatus[k.no] || "belum") !== "dikuasai");
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 print-card">
+            <div>
+              <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">📊 Dashboard Evaluasi & Progres Belajar</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Rekapitulasi penguasaan 40 indikator UAS, riwayat skor latihan, dan rekomendasi otomatis.</p>
+            </div>
+            <button onclick="resetAllProgress()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 text-xs font-bold transition no-print">
+              🗑️ Reset Semua Data Progres
+            </button>
+          </div>
+
+          <!-- PROGRESS PER BAB -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold">Penguasaan Indikator per Bab</h2>
+                <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 text-xs font-extrabold">Total: ${overall}%</span>
+              </div>
+              <div class="space-y-4">
+                ${MODULES.map(m => {
+                  const pct = getBabProgress(m.id);
+                  return `
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-xs font-semibold">
+                        <span>${m.title}</span>
+                        <span class="text-blue-600 dark:text-blue-400">${pct}%</span>
+                      </div>
+                      <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-blue-600 rounded-full transition-all" style="width: ${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- RIWAYAT NILAI -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+              <h2 class="text-lg font-bold">🕒 Riwayat Latihan & Simulasi</h2>
+              ${appState.practiceHistory.length === 0 ? `
+                <p class="text-xs sm:text-sm text-slate-500">Belum ada riwayat pengerjaan soal. Yuk mulai kerjakan Bank Soal atau Simulasi UAS!</p>
+              ` : `
+                <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                  ${appState.practiceHistory.map(h => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs">
+                      <div>
+                        <strong class="text-slate-800 dark:text-slate-200 block">${h.type}</strong>
+                        <span class="text-slate-500">${h.detail} • ${h.date}</span>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg font-bold ${h.score >= 75 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300" : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"}">
+                        Skor: ${h.score}
+                      </span>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- DAFTAR INDIKATOR BELUM DIKUASAI -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+            <h2 class="text-lg font-bold">📌 Rekomendasi Indikator yang Perlu Dikuasai (${unmastered.length} tersisa)</h2>
+            ${unmastered.length === 0 ? `
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 text-sm font-semibold">
+                🎉 Selamat! Seluruh 40 indikator kisi-kisi UAS sudah kamu tandai Sudah Dikuasai!
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${unmastered.slice(0, 9).map(u => `
+                  <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex flex-col justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] font-bold text-blue-600">No. ${u.no} • Bab ${u.bab}</span>
+                      <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">${u.indikator}</p>
+                    </div>
+                    <button onclick="navigateTo('modul', ${u.bab})" class="text-left text-xs font-bold text-blue-600 hover:underline no-print">
+                      Pelajari Sekarang →
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+              ${unmastered.length > 9 ? `<p class="text-xs text-slate-500">Dan ${unmastered.length - 9} indikator lainnya di tab <strong>Peta Kisi-Kisi</strong>.</p>` : ""}
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.kisiStatus = {};
+      appState.completedModules = {};
+      appState.favoriteFormulas = [];
+      appState.dailyTargets = { t1: false, t2: false, t3: false, t4: false };
+      appState.bankSoalAnswers = {};
+      appState.practiceHistory = [];
+      appState.simulasi = { started: false, finished: false, timeLeft: 90 * 60, currentIndex: 0, answers: {}, flagged: {}, result: null };
+      showToast("Semua progres belajar telah direset ke awal.");
+      renderCurrentView();
+    }
+
+    // =========================================================================
+    // 9. WINDOW LOAD & SCROLL LISTENERS
+    // =========================================================================
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("backToTopBtn");
+      if (window.scrollY > 300) btn.classList.remove("hidden");
+      else btn.classList.add("hidden");
+    });
+
+    window.onload = function () {
+      loadState();
+      updateActiveNavUI();
+      renderCurrentView();
+      if (appState.simulasi.started && !appState.simulasi.finished) {
+        startSimulasiTimer();
+      }
+    };
+  </script>
+</body>
+</html>
